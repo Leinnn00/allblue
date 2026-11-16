@@ -45,6 +45,7 @@ function doPost(e) {
     sh.appendRow(reqRow_({ source: "Web form", name: safe_(name), email: safe_(email), phone: safe_(tel), tour: safe_(planLabel_(planId) || tour), date: safe_(date), details: safe_(summary), note: safe_(note),
       policy: agree ? "Yes (" + Utilities.formatDate(new Date(), "Asia/Manila", "yyyy/MM/dd HH:mm") + " PHT)" : "" }));
     ensureRequestSheet_(sh);
+    try { syncCalendarRow_(sh, sh.getLastRow()); } catch (err) { console.error(err); }
 
     var detail =
       "ツアー：" + tour + "\n" +
@@ -56,7 +57,7 @@ function doPost(e) {
       "ご要望：" + (note || "(なし)") + "\n" +
       "お支払い・キャンセル(キャンセル料20%)への同意：" + (agree ? "同意済み" : "(未確認)");
 
-    // 2) スタッフへ通知(Webフォーム分は即時。LINE分は毎日のまとめメール sendDigest_ のみ)
+    // 2) スタッフへ通知(Webフォーム分は即時。LINE分は毎日のまとめメール sendDigest のみ)
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
       subject: "【予約リクエスト】" + tour + " / " + date + " / " + name + "様",
@@ -138,11 +139,11 @@ var CUTOFF_SHEET = "Booking Settings";
 var LEGACY_CUTOFF_SHEET = "受付設定";
 
 // Booking Requests の列の並び(左から)。スタッフが毎日触る列を左に集めた
-var REQ_HEADERS = ["Status", "Source", "Received", "Name", "Tour", "Desired date", "Details", "Request / notes", "Email", "Phone", "LINE userId", "Confirmation email", "Policy agreed"];
+var REQ_HEADERS = ["Status", "Source", "Received", "Name", "Tour", "Desired date", "Details", "Request / notes", "Email", "Phone", "LINE userId", "Confirmation email", "Policy agreed", "Calendar event"];
 // 配列(0始まり)の添字
-var C_STATUS = 0, C_SOURCE = 1, C_RECEIVED = 2, C_NAME = 3, C_TOUR = 4, C_DATE = 5, C_DETAILS = 6, C_NOTE = 7, C_EMAIL = 8, C_PHONE = 9, C_LINEID = 10, C_CONFIRM = 11, C_POLICY = 12;
+var C_STATUS = 0, C_SOURCE = 1, C_RECEIVED = 2, C_NAME = 3, C_TOUR = 4, C_DATE = 5, C_DETAILS = 6, C_NOTE = 7, C_EMAIL = 8, C_PHONE = 9, C_LINEID = 10, C_CONFIRM = 11, C_POLICY = 12, C_CAL = 13;
 // 旧レイアウト(Received,Name,Email,Phone,Tour,Date,Details,Note,Status,Policy,Confirm,Source,LINE)から新レイアウトへの対応
-var OLD_TO_NEW = [8, 11, 0, 1, 4, 5, 6, 7, 2, 3, 12, 10, 9];
+var OLD_TO_NEW = [8, 11, 0, 1, 4, 5, 6, 7, 2, 3, 12, 10, 9, 13];
 
 function reqRow_(o) {
   var r = new Array(REQ_HEADERS.length);
@@ -227,7 +228,7 @@ function ensureRequestSheet_(sh) {
   sh.setFrozenRows(1);
   sh.setFrozenColumns(4);   // Status, Source, Received, Name を固定
   sh.getRange("C2:C1000").setNumberFormat("yyyy/mm/dd hh:mm");
-  var widths = [100, 80, 130, 150, 300, 110, 260, 220, 200, 120, 120, 170, 200];
+  var widths = [100, 80, 130, 150, 300, 110, 260, 220, 200, 120, 120, 170, 200, 160];
   widths.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
   // Status の色分け
   var rg = sh.getRange("A2:A1000");
@@ -421,10 +422,14 @@ function onStatusEdit(e) {
     if (!e || !e.range) return;
     var sh = e.range.getSheet();
     if (sh.getName() !== SHEET_NAME) return;
-    if (e.range.getColumn() > C_STATUS + 1 || e.range.getLastColumn() < C_STATUS + 1) return;
     var first = e.range.getRow(), last = e.range.getLastRow();
+    // どの列を編集しても、その行のカレンダー予定を最新にする(手入力の予約も含む)
+    for (var cr = Math.max(first, 2); cr <= last; cr++) {
+      try { syncCalendarRow_(sh, cr); } catch (err) { console.error(err); }
+    }
+    if (e.range.getColumn() > C_STATUS + 1 || e.range.getLastColumn() < C_STATUS + 1) return;
     for (var r = Math.max(first, 2); r <= last; r++) {
-      var v = sh.getRange(r, 1, 1, 13).getValues()[0];
+      var v = sh.getRange(r, 1, 1, REQ_HEADERS.length).getValues()[0];
       var st = String(v[C_STATUS]).trim();
       if (st !== "Confirmed" && st !== "確定") continue;
       if (v[C_CONFIRM]) continue;   // すでに送信済み
@@ -488,18 +493,26 @@ function installTriggers_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onStatusEdit"; });
   if (!has) ScriptApp.newTrigger("onStatusEdit").forSpreadsheet(ss).onEdit().create();
-  var hasD = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "sendDigest_"; });
-  if (!hasD) ScriptApp.newTrigger("sendDigest_").timeBased().everyDays(1).atHour(DIGEST_HOUR).inTimezone("Asia/Manila").create();
+  // 旧名(sendDigest_)のトリガーが残っていたら消す
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "sendDigest_") ScriptApp.deleteTrigger(t); });
+  var hasD = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "sendDigest"; });
+  if (!hasD) ScriptApp.newTrigger("sendDigest").timeBased().everyDays(1).atHour(DIGEST_HOUR).inTimezone("Asia/Manila").create();
+  // 1時間ごとにカレンダーを全体同期(取りこぼし対策)
+  var hasC = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "syncCalendar"; });
+  if (!hasC) ScriptApp.newTrigger("syncCalendar").timeBased().everyHours(1).create();
+  // 行の削除など(編集トリガーでは拾えない変更)でも同期する
+  var hasCh = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "onSheetChange"; });
+  if (!hasCh) ScriptApp.newTrigger("onSheetChange").forSpreadsheet(ss).onChange().create();
 }
 
 // 毎日 DIGEST_HOUR 時(フィリピン時間)に、Status が New の行をまとめてスタッフへメール(なければ送らない)
 var DIGEST_HOUR = 18;
-function sendDigest_() {
+function sendDigest() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh || sh.getLastRow() < 2) return;
   var tz = ss.getSpreadsheetTimeZone();
-  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues();
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, REQ_HEADERS.length).getValues();
   var lines = [];
   rows.forEach(function (v) {
     if (String(v[C_STATUS]).trim() !== "New") return;
@@ -582,7 +595,8 @@ function saveLineRequest_(name, userId, req, rawText) {
   sh.appendRow(reqRow_({ source: "LINE", name: safe_(name), tour: safe_(planLabel_(req.planId) || req.tour), date: safe_(req.date), details: safe_(req.summary),
     lineId: safe_(userId), policy: agreed ? "Yes (LINE message " + stamp + ")" : "" }));
   ensureRequestSheet_(sh);
-  // スタッフへの通知は、毎日の未対応まとめメール(sendDigest_)で行う
+  try { syncCalendarRow_(sh, sh.getLastRow()); } catch (err) { console.error(err); }
+  // スタッフへの通知は、毎日の未対応まとめメール(sendDigest)で行う
 }
 
 function lineApi_(method, url, payload) {
@@ -615,12 +629,101 @@ function linePush_(userId, text) {
   } catch (err) { console.error(err); return false; }
 }
 
+/* ================= Googleカレンダー連携 =================
+ * Booking Requests の各行を、カレンダーに終日予定として登録する。
+ *   New / In progress = 黄色「[仮]」、Confirmed = 緑「[確定]」、Cancelled = 予定を削除
+ * 予定のIDは N列「Calendar event」に記録(この列は触らない)。
+ * 登録先：スクリプトプロパティ CALENDAR_ID があればそのカレンダー、無ければスクリプト所有者のメインカレンダー。
+ */
+var CAL_TAG = "allblueBooking";
+
+function calendar_() {
+  var id = prop_("CALENDAR_ID");
+  return id ? CalendarApp.getCalendarById(id) : CalendarApp.getDefaultCalendar();
+}
+
+function calDate_(v) {
+  if (v instanceof Date) return new Date(v.getFullYear(), v.getMonth(), v.getDate());
+  var m = String(v || "").trim().match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+
+function syncCalendarRow_(sh, r) {
+  if (r < 2) return;
+  var v = sh.getRange(r, 1, 1, REQ_HEADERS.length).getValues()[0];
+  var cell = sh.getRange(r, C_CAL + 1);
+  var st = String(v[C_STATUS]).trim();
+  var date = calDate_(v[C_DATE]);
+  var name = String(v[C_NAME]).trim();
+  var tourFull = String(v[C_TOUR]).trim();
+  var tour = tourFull.split("｜").slice(1).join("｜") || tourFull;
+  var people = String(v[C_DETAILS]).split(" / ")[0];
+  var confirmed = (st === "Confirmed" || st === "確定");
+  var cancelled = (st === "Cancelled" || st === "キャンセル");
+  var sig = [st, tourFull, date ? date.getTime() : "", name, v[C_DETAILS], v[C_NOTE]].join("|");
+  var evId = String(v[C_CAL]).trim();
+  if (sig === cell.getNote() && (evId || cancelled || !date)) return;   // 変化なし
+
+  var cal = calendar_();
+  var ev = null;
+  if (evId) { try { ev = cal.getEventById(evId); } catch (err) { ev = null; } }
+
+  // キャンセル or 日付/ツアーが空 → 予定を消す
+  if (cancelled || !date || !tourFull) {
+    if (ev) ev.deleteEvent();
+    cell.setValue("").setNote(sig);
+    return;
+  }
+
+  var title = (confirmed ? "[確定] " : "[仮] ") + tour + "｜" + (name || "(名前なし)") + "様" + (people ? "｜" + people : "");
+  var desc = "Status: " + st + "\nSource: " + v[C_SOURCE] + "\nTour: " + tourFull + "\n内容: " + v[C_DETAILS] +
+    "\nご要望: " + (v[C_NOTE] || "(なし)") + "\nEmail: " + (v[C_EMAIL] || "-") + "\nPhone: " + (v[C_PHONE] || "-") +
+    "\n\n" + SpreadsheetApp.getActiveSpreadsheet().getUrl();
+  if (!ev) {
+    ev = cal.createAllDayEvent(title, date, { description: desc });
+    ev.setTag(CAL_TAG, "1");   // このシステムが作った予定の目印(行を消したときの掃除に使う)
+  } else {
+    ev.setTitle(title);
+    ev.setDescription(desc);
+    ev.setAllDayDate(date);
+  }
+  ev.setColor(confirmed ? CalendarApp.EventColor.GREEN : CalendarApp.EventColor.YELLOW);
+  cell.setValue(ev.getId()).setNote(sig);
+}
+
+function onSheetChange(e) {
+  if (e && e.changeType && ["REMOVE_ROW", "INSERT_ROW", "OTHER"].indexOf(e.changeType) === -1) return;
+  try { syncCalendar(); } catch (err) { console.error(err); }
+}
+
+// 全行をカレンダーと同期(1時間ごとのトリガー・runSetup から呼ばれる。手動実行もOK)
+function syncCalendar() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh || String(sh.getRange(1, 1).getValue()).trim() !== "Status") return;   // 想定外の状態では何もしない
+  var ids = {};
+  for (var r = 2; r <= sh.getLastRow(); r++) {
+    try { syncCalendarRow_(sh, r); } catch (err) { console.error("row " + r + ": " + err); }
+  }
+  if (sh.getLastRow() >= 2) {
+    sh.getRange(2, C_CAL + 1, sh.getLastRow() - 1, 1).getValues().forEach(function (x) { if (x[0]) ids[String(x[0]).trim()] = true; });
+  }
+  // シートから行が消えた予約の予定を掃除(このシステムが作った予定だけが対象。過去60日〜先2年)
+  var cal = calendar_(), now = new Date();
+  var from = new Date(now.getTime() - 60 * 86400000), to = new Date(now.getTime() + 730 * 86400000);
+  // 作成直後(10分以内)の予定は、シートへの記録待ちの可能性があるので消さない
+  cal.getEvents(from, to).forEach(function (ev) {
+    if (ev.getTag(CAL_TAG) && !ids[ev.getId()] && now - ev.getDateCreated() > 10 * 60000) { try { ev.deleteEvent(); } catch (err) { console.error(err); } }
+  });
+}
+
 // Run this from the Apps Script editor (pick "runSetup" in the function list) to set up / migrate the sheets.
 // If something is wrong, the error shows up in the execution log.
 function runSetup() {
   CacheService.getScriptCache().remove("config");
   ensureSheets_();
   installTriggers_();
+  syncCalendar();
   Logger.log("Setup done.");
 }
 
