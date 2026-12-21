@@ -74,3 +74,8 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 .cal,.method,.mailform{border-radius:12px;}
 .cal-title,.mailform .t{font-weight:900;letter-spacing:.04em;}
 .method .go{letter-spacing:.06em;}
+
+/* プランカードの写真：縦長の写真でもカードが伸びないように、枠いっぱいに切り抜く(トップの要望別タイルと同じ 4:3 目安) */
+.pack-photo{min-height:210px;}
+.pack-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+@media (max-width:860px){ .pack-photo{min-height:0;height:auto;aspect-ratio:16/10;} }

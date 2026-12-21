@@ -103,6 +103,7 @@ var PLAN_LIST = [
   "jinbe-sumilon｜ジンベエザメ + スミロン島ツアー",
   "island-3｜アイランドホッピング3島めぐり",
   "island-2｜アイランドホッピング2島めぐり",
+  "island-olango｜オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング",
   "fun-island｜離島(海洋保護区)2dive",
   "fun-mactan｜マクタン島近郊2dive",
   "ow-padi｜PADI オープンウォーターライセンス講習",

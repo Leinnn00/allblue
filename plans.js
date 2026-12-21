@@ -5,9 +5,6 @@
    options: per="person" は人数分、per="group" は1回分が加算されます
    ===================================================== */
 
-var UNS_FUN = "https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1200&q=75";
-var UNS_TRIAL = "https://images.unsplash.com/photo-1573790387438-4da905039392?w=1200&q=75";
-var UNS_LICENSE = "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=75";
 
 var COMMON_PICKUP_FAQ = ["Q. ホテルへの送迎はありますか？", "A. マクタン島内のホテルは無料で送迎します。それ以外のエリアはご相談ください。"];
 
@@ -98,7 +95,7 @@ var PLANS = {
 
   "island-3": {
     genre: "アイランドホッピング", genreUrl: "tours/island-packs.html",
-    title: "アイランドホッピング3島めぐり", badge: "映え度No.1", img: "photos/island_hopping_web.jpg",
+    title: "アイランドホッピング3島めぐり", badge: "映え度No.1", img: "photos/beach_hut.jpg",
     facts: [["所要時間", "7時間(9:00〜16:00)"], ["集合場所", "お泊りのホテル"], ["対象年齢", "制限なし"], ["催行人数", "1名〜"]],
     overview: "コバルトブルーの海に浮かぶナルスアン島・パンダノン島・ヒルトゥガン島の離島3島を1日で巡る、一番満足度の高い欲張りツアー。透明度抜群の海洋保護区でのシュノーケリングはもちろん、上陸してのBBQランチやフリードリンクも付いて大満足の内容です。日本人インストラクターが同行するので、島の魅力を存分に楽しんでいただけます。",
     tags: ["離島3島めぐり", "BBQランチ付き", "海洋保護区でスノーケル", "日本人インストラクター同行"],
@@ -120,7 +117,7 @@ var PLANS = {
 
   "island-2": {
     genre: "アイランドホッピング", genreUrl: "tours/island-packs.html",
-    title: "アイランドホッピング2島めぐり", badge: "", img: "photos/island_hopping_web.jpg",
+    title: "アイランドホッピング2島めぐり", badge: "", img: "photos/beach_hut.jpg",
     facts: [["所要時間", "約6時間"], ["集合場所", "お泊りのホテル"], ["対象年齢", "制限なし"], ["催行人数", "1名〜"]],
     overview: "ヒルトゥガン島とパンダノン島の2島をのんびり巡るアイランドホッピング。透明度抜群の海でシュノーケリングを楽しんだあとは、ビーチでBBQランチ。少しゆったりめのスケジュールで楽しみたい方におすすめです。",
     tags: ["離島2島めぐり", "BBQランチ付き", "海洋保護区でスノーケル", "日本人インストラクター同行"],
@@ -140,9 +137,29 @@ var PLANS = {
     ]
   },
 
+  "island-olango": {
+    genre: "アイランドホッピング", genreUrl: "tours/island-packs.html",
+    title: "オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング", badge: "NEW", img: "photos/beach_hut.jpg",
+    facts: [["所要時間", "約6時間(仮)"], ["集合場所", "お泊りのホテル"], ["対象年齢", "制限なし"], ["催行人数", "1名〜"]],
+    overview: "オランゴ島のカリビアンリゾートでのんびり過ごし、イワシの大群が渦を巻く「イワシトルネード」をスノーケリングで見に行くツアー。日本人インストラクターが同行します。※内容・料金は仮のものです。",
+    tags: ["オランゴ島", "イワシトルネード", "スノーケリング", "日本人インストラクター同行"],
+    recommend: ["リゾートでゆったり過ごしたい方", "イワシの大群を間近で見たい方", "ダイビングをしなくても海の中を楽しみたい方"],
+    timeline: [["08:30", "ホテルお迎え(仮)"], ["09:00", "出港(仮)"], ["10:00", "イワシトルネードスノーケリング(仮)"], ["11:30", "オランゴ島カリビアンリゾートへ(仮)"], ["14:00", "オランゴ島を出港(仮)"], ["15:00", "帰港・ホテルへ送迎(仮)"]],
+    included: ["ホテル往復送迎(マクタン島内)", "スノーケリング器材レンタル", "日本人インストラクター同行", "※含まれるものは仮です"],
+    excluded: ["個人的な飲食代", "ダイビング・マリンスポーツ(オプション)"],
+    faq: [["Q. 泳げなくても参加できますか？", "A. ライフジャケットを着用し、インストラクターがサポートします。(仮)"]],
+    rating: 0, reviews: 0, price: 5800, childPrice: 3800, unit: "名", peopleLabel: "人数",
+    options: [
+      { id: "trial", name: "体験ダイビング", price: 5700, per: "person" },
+      { id: "para", name: "パラセーリング", price: 4000, per: "person" },
+      { id: "banana", name: "バナナボート", price: 2500, per: "person" },
+      { id: "jet", name: "ジェットスキー", price: 4500, per: "group" }
+    ]
+  },
+
   "fun-island": {
     genre: "ファンダイビング", genreUrl: "tours/fun-packs.html",
-    title: "離島(海洋保護区)2dive", badge: "海洋保護区", img: UNS_FUN,
+    title: "離島(海洋保護区)2dive", badge: "海洋保護区", img: "photos/sardine_run.jpg",
     notice: "ファンダイビングは認定ライセンス(Cカード)をお持ちの方限定です。ライセンスをお持ちでない方は体験ダイビングをご利用ください。",
     facts: [["所要時間", "1日(2ダイブ)"], ["集合場所", "お泊りのホテル"], ["参加条件", "認定ライセンス保持者"], ["催行人数", "1名〜"]],
     overview: "透明度抜群の離島の海洋保護区で、2本たっぷり潜るファンダイビング。魚影の濃いポイントを、経験豊富な日本人インストラクターが案内します。器材はすべてレンタル完備なので手ぶらでOK。",
@@ -164,7 +181,7 @@ var PLANS = {
 
   "fun-mactan": {
     genre: "ファンダイビング", genreUrl: "tours/fun-packs.html",
-    title: "マクタン島近郊2dive", badge: "手軽に潜る", img: UNS_FUN,
+    title: "マクタン島近郊2dive", badge: "手軽に潜る", img: "photos/sardine_run.jpg",
     notice: "ファンダイビングは認定ライセンス(Cカード)をお持ちの方限定です。ライセンスをお持ちでない方は体験ダイビングをご利用ください。",
     facts: [["所要時間", "半日(2ダイブ)"], ["集合場所", "お泊りのホテル"], ["参加条件", "認定ライセンス保持者"], ["催行人数", "1名〜"]],
     overview: "ホテルから近く、移動が短くて楽ちんな半日ファンダイビング。旅行の合間や、午後の予定がある日にもぴったりです。器材はすべてレンタル完備。",
@@ -185,7 +202,7 @@ var PLANS = {
 
   "ow-padi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "PADI オープンウォーターライセンス講習", badge: "留学生割引あり", img: UNS_LICENSE,
+    title: "PADI オープンウォーターライセンス講習", badge: "留学生割引あり", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "世界共通の潜水ライセンス「PADI オープンウォーターダイバー」を、セブ島で取得する講習です。全員日本人インストラクターが日本語で丁寧に指導。学科はe-learningで行うため、講習の前にe-learningを終わらせてからお越しください。",
     tags: ["世界共通ライセンス", "日本人インストラクター", "e-learning対応", "器材レンタル込み"],
@@ -200,7 +217,7 @@ var PLANS = {
 
   "ow-ssi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "SSI オープンウォーターライセンス講習", badge: "留学生割引あり", img: UNS_LICENSE,
+    title: "SSI オープンウォーターライセンス講習", badge: "留学生割引あり", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "世界共通の潜水ライセンス「SSI オープンウォーターダイバー」を、セブ島で取得する講習です。SSI公式トレーニングセンターのオールブルーで、日本人インストラクターが日本語で指導。学科はアプリで学べるデジタル教材(e-learning)で行うため、講習の前に終わらせてからお越しください。",
     tags: ["世界共通ライセンス", "日本人インストラクター", "デジタル教材", "器材レンタル込み"],
@@ -215,7 +232,7 @@ var PLANS = {
 
   "aow-padi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "PADI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ", img: UNS_LICENSE,
+    title: "PADI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["参加条件", "OWライセンス保持者"], ["催行人数", "1名〜"]],
     overview: "オープンウォーターの次のステップ。いろいろなタイプのダイビングを体験しながら、潜れる範囲を広げるアドバンス講習です。日本人インストラクターが丁寧にサポートします。学科はe-learningで行うため、講習の前に終わらせてからお越しください。",
     tags: ["潜れる範囲が広がる", "日本人インストラクター", "多彩なダイビング", "器材レンタル込み"],
@@ -230,7 +247,7 @@ var PLANS = {
 
   "aow-ssi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "SSI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ", img: UNS_LICENSE,
+    title: "SSI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["参加条件", "OWライセンス保持者"], ["催行人数", "1名〜"]],
     overview: "SSIのアドバンスド講習。いろいろなタイプのダイビングを体験しながら、潜れる範囲を広げます。SSI公式トレーニングセンターのオールブルーで、日本人インストラクターが丁寧にサポートします。学科はデジタル教材(e-learning)で行うため、講習の前に終わらせてからお越しください。",
     tags: ["潜れる範囲が広がる", "日本人インストラクター", "多彩なダイビング", "器材レンタル込み"],
@@ -245,7 +262,7 @@ var PLANS = {
 
   "para": {
     genre: "マリンスポーツ", genreUrl: "tours/marine-packs.html",
-    title: "パラセーリング", badge: "絶景", img: "photos/jetski_web.jpg",
+    title: "パラセーリング", badge: "絶景", img: "photos/banana_boat.jpg",
     facts: [["所要時間", "約1時間"], ["集合場所", "Vistamarリゾート施設内"], ["対象年齢", "要確認"], ["催行人数", "1名〜"]],
     overview: "空から眺めるセブの海は格別。リゾート施設内から出発するので、移動もなくお手軽に楽しめます。ご家族やカップルにも人気のアクティビティです。",
     tags: ["空から絶景", "家族・カップルに人気", "午後スタート"],
@@ -263,7 +280,7 @@ var PLANS = {
 
   "jet": {
     genre: "マリンスポーツ", genreUrl: "tours/marine-packs.html",
-    title: "ジェットスキー", badge: "スリル満点", img: "photos/jetski_web.jpg",
+    title: "ジェットスキー", badge: "スリル満点", img: "photos/banana_boat.jpg",
     facts: [["所要時間", "約15分"], ["集合場所", "Vistamarリゾート施設内"], ["対象年齢", "要確認"], ["催行人数", "1台〜"]],
     overview: "海を駆け抜ける爽快感を味わえるジェットスキー。スタッフがしっかりレクチャーするので、初めての方も安心です。",
     tags: ["爽快感", "レクチャーあり", "午後スタート"],
@@ -281,7 +298,7 @@ var PLANS = {
 
   "banana": {
     genre: "マリンスポーツ", genreUrl: "tours/marine-packs.html",
-    title: "バナナボート", badge: "グループにおすすめ", img: "photos/jetski_web.jpg",
+    title: "バナナボート", badge: "グループにおすすめ", img: "photos/banana_boat.jpg",
     facts: [["所要時間", "約15分"], ["集合場所", "Vistamarリゾート施設内"], ["対象年齢", "要確認"], ["催行人数", "1名〜"]],
     overview: "みんなで盛り上がる定番のマリンアクティビティ。5人乗りOKで、ご家族やお友達グループにぴったりです。",
     tags: ["定番アクティビティ", "5人乗りOK", "午後スタート"],
@@ -299,7 +316,7 @@ var PLANS = {
 
   "trial-2dive": {
     genre: "体験ダイビング", genreUrl: "tours/trial-packs.html",
-    title: "体験ダイビング2dive", badge: "初心者歓迎", img: UNS_TRIAL,
+    title: "体験ダイビング2dive", badge: "初心者歓迎", img: "photos/diving_boat_group.jpg",
     facts: [["所要時間", "半日(2ダイブ)"], ["集合場所", "お泊りのホテル"], ["対象年齢", "8歳〜"], ["催行人数", "1名〜"]],
     overview: "泳げない方、初めての方でも安心して楽しめる体験ダイビング。日本人インストラクターが丁寧にサポートします。器材はすべて込み、水中写真データも無料でプレゼント。",
     tags: ["初めてでも安心", "器材すべて込み", "水中写真無料", "日本人インストラクター"],
@@ -318,7 +335,7 @@ var PLANS = {
 
   "trial-island2": {
     genre: "体験ダイビング", genreUrl: "tours/trial-packs.html",
-    title: "体験ダイビング1dive + アイランドホッピング2島めぐり", badge: "欲張りセット", img: "photos/island_hopping_web.jpg",
+    title: "体験ダイビング1dive + アイランドホッピング2島めぐり", badge: "欲張りセット", img: "photos/diving_boat_group.jpg",
     facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "8歳〜"], ["催行人数", "1名〜"]],
     overview: "体験ダイビング1本と、離島2島めぐりをセットにした1日プラン。透明度抜群の海でスクーバダイビングをし、BBQランチも楽しめます。ダイビングが初めての方にもおすすめです。",
     tags: ["体験ダイビング1本", "離島2島めぐり", "BBQランチ付き", "ホテル無料送迎"],
@@ -338,7 +355,7 @@ var PLANS = {
 
   "trial-island3": {
     genre: "体験ダイビング", genreUrl: "tours/trial-packs.html",
-    title: "体験ダイビング1dive + アイランドホッピング3島めぐり", badge: "一番満足", img: "photos/island_hopping_web.jpg",
+    title: "体験ダイビング1dive + アイランドホッピング3島めぐり", badge: "一番満足", img: "photos/diving_boat_group.jpg",
     facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "8歳〜"], ["催行人数", "1名〜"]],
     overview: "体験ダイビング1本と、離島3島めぐりをセットにした、一番満足度の高い1日プラン。ナルスアン島・パンダノン島・ヒルトゥガン島を巡り、BBQランチやフリードリンクも楽しめます。",
     tags: ["体験ダイビング1本", "離島3島めぐり", "BBQランチ付き", "ホテル無料送迎"],
@@ -360,7 +377,7 @@ var PLANS = {
 
   "cruise-only": {
     genre: "クルージング", genreUrl: "tours/cruise-packs.html",
-    title: "クルージングのみ", badge: "のんびり", img: "photos/island_hopping_web.jpg",
+    title: "クルージングのみ", badge: "のんびり", img: "photos/boat_calm_sea.jpg",
     facts: [["所要時間", "約6時間"], ["集合場所", "お泊りのホテル"], ["対象年齢", "制限なし"], ["催行人数", "1名〜"]],
     overview: "船に乗って、セブの海をのんびり満喫するクルージングツアー。潮風と景色を楽しみながら、ゆったり過ごしたい方におすすめです。",
     tags: ["クルージング", "フリードリンク付き", "ホテル無料送迎", "日本人インストラクター同行"],
@@ -375,7 +392,7 @@ var PLANS = {
 
   "cruise-snorkel": {
     genre: "クルージング", genreUrl: "tours/cruise-packs.html",
-    title: "クルージング + スノーケル", badge: "", img: "photos/island_hopping_web.jpg",
+    title: "クルージング + スノーケル", badge: "", img: "photos/boat_calm_sea.jpg",
     facts: [["所要時間", "約6時間"], ["集合場所", "お泊りのホテル"], ["対象年齢", "制限なし"], ["催行人数", "1名〜"]],
     overview: "クルージングを楽しみながら、途中のポイントでスノーケリングも。色とりどりの魚を間近で観察できます。泳ぎに自信がない方も、ライフジャケットがあるので安心です。",
     tags: ["クルージング", "スノーケリング付き", "フリードリンク付き", "ホテル無料送迎"],
@@ -390,7 +407,7 @@ var PLANS = {
 
   "cruise-skin": {
     genre: "クルージング", genreUrl: "tours/cruise-packs.html",
-    title: "クルージング + スキンダイビング", badge: "", img: UNS_FUN,
+    title: "クルージング + スキンダイビング", badge: "", img: "photos/boat_calm_sea.jpg",
     facts: [["所要時間", "約6時間"], ["集合場所", "お泊りのホテル"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "クルージングに、息を止めて潜るスキンダイビングをプラス。ボンベを使わず、身ひとつで海と一体になる体験ができます。インストラクターが基本から丁寧に指導します。",
     tags: ["クルージング", "スキンダイビング付き", "フリードリンク付き", "ホテル無料送迎"],
@@ -405,7 +422,7 @@ var PLANS = {
 
   "cruise-trial": {
     genre: "クルージング", genreUrl: "tours/cruise-packs.html",
-    title: "クルージング + 体験ダイビング", badge: "初めてのダイビングに", img: UNS_TRIAL,
+    title: "クルージング + 体験ダイビング", badge: "初めてのダイビングに", img: "photos/boat_calm_sea.jpg",
     facts: [["所要時間", "約6時間"], ["集合場所", "お泊りのホテル"], ["対象年齢", "8歳〜"], ["催行人数", "1名〜"]],
     overview: "クルージングを楽しみながら、体験ダイビングにも挑戦できるプラン。ダイビングが初めての方でも、日本人インストラクターがマンツーマンでサポートするので安心です。",
     tags: ["クルージング", "体験ダイビング1本", "フリードリンク付き", "ホテル無料送迎"],
@@ -420,7 +437,7 @@ var PLANS = {
 
   "cruise-fun": {
     genre: "クルージング", genreUrl: "tours/cruise-packs.html",
-    title: "クルージング + ファンダイビング", badge: "ライセンス保持者向け", img: UNS_FUN,
+    title: "クルージング + ファンダイビング", badge: "ライセンス保持者向け", img: "photos/boat_calm_sea.jpg",
     notice: "ファンダイビングは認定ライセンス(Cカード)をお持ちの方限定です。ライセンスをお持ちでない方は体験ダイビングのプランをご利用ください。",
     facts: [["所要時間", "約6時間"], ["集合場所", "お泊りのホテル"], ["参加条件", "認定ライセンス保持者"], ["催行人数", "1名〜"]],
     overview: "クルージングを楽しみながら、ファンダイビングも満喫できるプラン。船上でのんびり過ごす時間と、海の中の時間のどちらも味わえます。器材はすべてレンタル完備です。",
@@ -443,11 +460,7 @@ Object.keys(PLANS).forEach(function (k) {
   if (NO_CAMERA_FAQ_IDS.indexOf(k) === -1) PLANS[k].faq = PLANS[k].faq.concat([CAMERA_FAQ]);
 });
 
-/* ---- 【仮】スライド確認用のダミー画像(本物の写真ができたら、各プランに imgs: [...] を書いてこのブロックを削除) ---- */
-var DUMMY_SLIDES = [
-  "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=75",
-  "https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1200&q=75"
-];
+/* ---- 詳細ページのスライド画像。各プランに imgs: [...] を書けば複数枚になる(無ければ img の1枚だけ) ---- */
 Object.keys(PLANS).forEach(function (k) {
-  if (!PLANS[k].imgs) PLANS[k].imgs = [PLANS[k].img].concat(DUMMY_SLIDES);
+  if (!PLANS[k].imgs) PLANS[k].imgs = [PLANS[k].img];
 });

@@ -21,3 +21,9 @@
   --line:#D5E2EC;
   --sky:#C8D9E6;
 }
+/* 縦長写真の切り抜き位置(顔が切れないように) */
+img[src$="diving_boat_group.jpg"]{object-position:center 45%;}
+img[src$="beach_hut.jpg"]{object-position:center 40%;}
+img[src$="banana_boat.jpg"]{object-position:center 35%;}
+img[src$="diving_beach_entry.jpg"]{object-position:center 35%;}
+img[src$="sardine_run.jpg"]{object-position:center 40%;}

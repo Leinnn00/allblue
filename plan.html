@@ -170,7 +170,7 @@
   // price card
   var opts = p.options || [];
   html += '<div><div class="card price-card">';
-  html += '<div class="rating-line"><span class="stars">★★★★★</span> <b>' + p.rating.toFixed(1) + '</b>（' + p.reviews + '件のレビュー）</div>';
+  if (p.reviews) html += '<div class="rating-line"><span class="stars">★★★★★</span> <b>' + p.rating.toFixed(1) + '</b>（' + p.reviews + '件のレビュー）</div>';
   html += '<div class="row"><div>' + (p.unit === "台" ? "台数" : "大人") + '<small>' + yen(p.price) + '〜 / ' + p.unit + '</small></div><select id="adult">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '">' + n + (p.unit) + '</option>'; }).join("") + '</select></div>';
   if (p.childPrice) {
     html += '<div class="row"><div>子供<small>' + yen(p.childPrice) + '〜 / 名</small></div><select id="child">' + [0,1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '">' + n + '名</option>'; }).join("") + '</select></div>';
