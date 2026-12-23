@@ -79,3 +79,22 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 .pack-photo{min-height:210px;}
 .pack-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 @media (max-width:860px){ .pack-photo{min-height:0;height:auto;aspect-ratio:16/10;} }
+
+/* 通常料金の取り消し線・別途料金 */
+.pack-side .price s{display:block;font-size:13px;font-weight:400;color:var(--muted);}
+.price-fee{font-size:11.5px;color:var(--muted);margin-top:4px;}
+
+/* 詳細ページ：コース選択ボタン */
+.course-box{padding:6px 0 14px;}
+.course-title{font-weight:900;font-size:14px;margin-bottom:8px;}
+.course-group{font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 6px;}
+.course{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:7px;cursor:pointer;background:#fff;}
+.course input{margin:0;flex:none;width:17px;height:17px;accent-color:var(--navy);}
+.course:has(input:checked){border-color:var(--navy);background:#eef4fa;}
+.course:focus-within{outline:2px solid var(--ocean);outline-offset:1px;}
+.course .cname{flex:1;font-weight:700;font-size:15px;}
+.course .cname small{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:8px;}
+.course .cprice{font-weight:700;color:var(--navy);white-space:nowrap;}
+/* 合計の内訳：金額は折り返さず右に揃える */
+.total .lines > div{display:flex;justify-content:space-between;gap:14px;}
+.total .lines > div span:last-child{white-space:nowrap;flex:none;}

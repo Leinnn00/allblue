@@ -149,20 +149,22 @@
   }
   document.title = p.title + " | All Blue Cebu";
 
-  function yen(n){ return "¥" + n.toLocaleString("ja-JP"); }
+  function yen(n){ return money(p, n); }
+  function was(x){ return x.regular ? '<s style="color:var(--muted);font-weight:400;margin-right:6px">' + yen(x.regular) + '</s>' : ""; }
+  var PER = { person: "1名あたり", personDay: "1名・1日あたり", boat8: "1艇あたり(8名まで)", group: "1つあたり" };
   function list(arr){ return arr.map(function(x){ return "<div>" + x + "</div>"; }).join(""); }
 
   var html = "";
   html += '<div class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="index.html#tours">ツアー一覧</a> ／ <a href="' + p.genreUrl + '">' + p.genre + '</a> ／ ' + p.title + '</div>';
   if (p.notice) html += '<div class="notice" style="background:#fdeaea;color:#a32d2d;font-weight:700;font-size:13.5px;">' + p.notice + '</div>';
-  html += '<div class="notice">※ 内容・料金は仮のサンプルです</div>';
+  html += '<div class="notice">' + (p.cur === "JPY" ? "※ 内容・料金は仮のサンプルです" : "※ 料金はフィリピンペソ(₱)です。内容の一部は仮のサンプルです") + '</div>';
   html += '<div class="detail-hero">' + (p.imgs || [p.img]).map(function(u){ return '<img class="slide" src="' + u + '" alt="' + p.title + '">'; }).join("") + '<div class="detail-hero-content">' + (p.badge ? '<div class="badge-row"><div class="badge">' + p.badge + '</div></div>' : '') + '<h1>' + p.title + '</h1></div></div>';
   html += '<div class="quickfacts">' + p.facts.map(function(f){ return '<div class="qf"><div class="label">' + f[0] + '</div><div class="value">' + f[1] + '</div></div>'; }).join("") + '</div>';
 
   html += '<div class="layout"><div>';
   html += '<div class="card"><h2>ツアー概要</h2><p>' + p.overview + '</p><div class="tags-inline">' + p.tags.map(function(t){ return '<div class="tag-pill">' + t + '</div>'; }).join("") + '</div></div>';
   html += '<div class="card"><h2>こんな方におすすめ</h2><p>' + p.recommend.map(function(r){ return "・" + r; }).join("<br>") + '</p></div>';
-  html += '<div class="card"><h2>タイムスケジュール</h2><div class="timeline">' + p.timeline.map(function(t){ return '<div class="tl-item"><div class="tl-time">' + t[0] + '</div><div class="tl-text">' + t[1] + '</div></div>'; }).join("") + '</div></div>';
+  if (p.timeline.length) html += '<div class="card"><h2>タイムスケジュール</h2><div class="timeline">' + p.timeline.map(function(t){ return '<div class="tl-item"><div class="tl-time">' + t[0] + '</div><div class="tl-text">' + t[1] + '</div></div>'; }).join("") + '</div></div>';
   html += '<div class="card"><h2>含まれるもの・含まれないもの</h2><div class="incl-grid"><div class="incl-col yes"><h3>✓ 含まれるもの</h3>' + list(p.included) + '</div><div class="incl-col no"><h3>✕ 含まれないもの</h3>' + list(p.excluded) + '</div></div></div>';
   html += '<div class="card"><h2>よくある質問</h2>' + p.faq.map(function(f){ return '<div class="faq-item"><div class="faq-q">' + f[0] + '</div><div class="faq-a">' + f[1] + '</div></div>'; }).join("") + '</div>';
   html += '</div>';
@@ -171,14 +173,20 @@
   var opts = p.options || [];
   html += '<div><div class="card price-card">';
   if (p.reviews) html += '<div class="rating-line"><span class="stars">★★★★★</span> <b>' + p.rating.toFixed(1) + '</b>（' + p.reviews + '件のレビュー）</div>';
-  html += '<div class="row"><div>' + (p.unit === "台" ? "台数" : "大人") + '<small>' + yen(p.price) + '〜 / ' + p.unit + '</small></div><select id="adult">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '">' + n + (p.unit) + '</option>'; }).join("") + '</select></div>';
-  if (p.childPrice) {
-    html += '<div class="row"><div>子供<small>' + yen(p.childPrice) + '〜 / 名</small></div><select id="child">' + [0,1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '">' + n + '名</option>'; }).join("") + '</select></div>';
+  if (p.courses) {
+    html += '<div class="course-box"><div class="course-title">' + p.courseLabel + 'を選ぶ</div>' + p.courses.map(function(c, i){
+      var head = c.group && (i === 0 || p.courses[i - 1].group !== c.group) ? '<div class="course-group">' + c.group + '</div>' : "";
+      return head + '<label class="course"><input type="radio" name="course" value="' + c.id + '"' + (i === 0 ? " checked" : "") + '><span class="cname">' + (c.label || c.name) + (c.sub ? '<small>' + c.sub + '</small>' : "") + '</span><span class="cprice">' + was(c) + yen(c.price) + '</span></label>';
+    }).join("") + '</div>';
   }
+  html += '<div class="row"><div>' + peopleWord(p) + '<small id="unitPrice"></small></div><select id="adult">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '">' + n + p.unit + '</option>'; }).join("") + '</select></div>';
+  (p.fees || []).forEach(function(f){
+    html += '<div class="row"><div>' + f.name + '<small>別途必要・' + PER[f.per] + '</small></div><div>' + yen(f.price) + '</div></div>';
+  });
   if (opts.length) {
     html += '<div class="opt-title">オプションを追加</div>';
     html += opts.map(function(o){
-      return '<label class="opt"><input type="checkbox" class="optchk" value="' + o.id + '"><span class="oname">' + o.name + '<small>' + (o.per === "person" ? "1名あたり" : "1グループ/1回あたり") + '</small></span><span class="oprice">+' + yen(o.price) + '</span></label>';
+      return '<label class="opt"><input type="checkbox" class="optchk" value="' + o.id + '"' + (o.checked ? " checked" : "") + '><span class="oname">' + o.name + '<small>' + PER[o.per] + (o.single ? "・1名でのお申し込みは+" + yen(o.single) : "") + '</small></span><span class="oprice">' + (o.price == null ? "要問合せ" : was(o) + "+" + yen(o.price)) + '</span></label>';
     }).join("");
   }
   html += '<div class="total"><div class="lines" id="lines"></div><div class="sum"><span>合計(税込・目安)</span><b id="sum"></b></div></div>';
@@ -190,27 +198,15 @@
   initSlider(app.querySelector(".detail-hero"), 5000);
 
   function calc(){
-    var adult = parseInt(document.getElementById("adult").value, 10);
-    var childEl = document.getElementById("child");
-    var child = childEl ? parseInt(childEl.value, 10) : 0;
-    var heads = adult + child;
-    var lines = [];
-    var total = 0;
-    var a = p.price * adult; total += a;
-    lines.push([(p.unit === "台" ? "台数" : "大人") + " " + yen(p.price) + " × " + adult, a]);
-    if (child > 0) { var c = p.childPrice * child; total += c; lines.push(["子供 " + yen(p.childPrice) + " × " + child, c]); }
-    var chosen = [];
-    opts.forEach(function(o){
-      var el = document.querySelector('.optchk[value="' + o.id + '"]');
-      if (el && el.checked) {
-        var amt = o.per === "person" ? o.price * heads : o.price;
-        total += amt; chosen.push(o.id);
-        lines.push([o.name + (o.per === "person" ? " × " + heads : ""), amt]);
-      }
-    });
-    document.getElementById("lines").innerHTML = lines.map(function(l){ return "<div><span>" + l[0] + "</span><span>" + yen(l[1]) + "</span></div>"; }).join("");
-    document.getElementById("sum").textContent = yen(total);
-    document.getElementById("book").href = "apply.html?tour=" + encodeURIComponent(id) + "&adult=" + adult + "&child=" + child + "&opts=" + chosen.join(",") + "&total=" + total;
+    var n = parseInt(document.getElementById("adult").value, 10);
+    var cEl = document.querySelector('input[name="course"]:checked');
+    var c = planCourse(p, cEl ? cEl.value : "");
+    var chosen = opts.filter(function(o){ var el = document.querySelector('.optchk[value="' + o.id + '"]'); return el && el.checked; }).map(function(o){ return o.id; });
+    var q = planQuote(p, { count: n, course: c ? c.id : "", optIds: chosen });
+    document.getElementById("unitPrice").innerHTML = was(c || p) + yen(c ? c.price : p.price) + " / " + p.unit;
+    document.getElementById("lines").innerHTML = q.lines.map(function(l){ return "<div><span>" + l[0] + "</span><span>" + (l[1] == null ? "要問合せ" : yen(l[1])) + "</span></div>"; }).join("");
+    document.getElementById("sum").textContent = yen(q.total);
+    document.getElementById("book").href = "apply.html?tour=" + encodeURIComponent(id) + "&adult=" + n + (c ? "&course=" + c.id : "") + "&opts=" + chosen.join(",");
   }
   document.getElementById("app").addEventListener("change", calc);
   calc();

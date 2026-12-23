@@ -104,8 +104,9 @@ var PLAN_LIST = [
   "island-3｜アイランドホッピング3島めぐり",
   "island-2｜アイランドホッピング2島めぐり",
   "island-olango｜オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング",
-  "fun-island｜離島(海洋保護区)2dive",
-  "fun-mactan｜マクタン島近郊2dive",
+  "fun-island｜離島(海洋保護区)ファンダイビング",
+  "fun-mactan｜マクタン島近郊ファンダイビング",
+  "fun-beach｜ビーチ1dive",
   "ow-padi｜PADI オープンウォーターライセンス講習",
   "ow-ssi｜SSI オープンウォーターライセンス講習",
   "aow-padi｜PADI アドバンスドオープンウォーターライセンス講習",
@@ -113,7 +114,10 @@ var PLAN_LIST = [
   "para｜パラセーリング",
   "jet｜ジェットスキー",
   "banana｜バナナボート",
-  "trial-2dive｜体験ダイビング2dive",
+  "wake｜ウェイクボード",
+  "trial-2dive｜マクタン島近郊 体験ダイビング2dive",
+  "trial-beach｜ビーチ体験ダイビング1dive",
+  "trial-remote｜離島 体験ダイビング1dive",
   "trial-island2｜体験ダイビング1dive + アイランドホッピング2島めぐり",
   "trial-island3｜体験ダイビング1dive + アイランドホッピング3島めぐり",
   "cruise-only｜クルージングのみ",
@@ -192,7 +196,7 @@ function migrate_(ss) {
 
   var r = ss.getSheetByName(RULE_SHEET);
   if (r && r.getLastRow() >= 1) {
-    r.getRange(1, 1, 1, 7).setValues([["Plan", "Start date", "End date", "Adult price (JPY)", "Child price (JPY)", "Status", "Notes"]]);
+    r.getRange(1, 1, 1, 7).setValues([["Plan", "Start date", "End date", "Price (same currency as website)", "Child price (not used)", "Status", "Notes"]]);
     if (r.getLastRow() > 1) {
       var n = r.getLastRow() - 1;
       var pr = r.getRange(2, 1, n, 1), pv = pr.getValues();
@@ -244,7 +248,7 @@ function ensureSheets_() {
   var r = ss.getSheetByName(RULE_SHEET);
   if (!r) {
     r = ss.insertSheet(RULE_SHEET);
-    r.appendRow(["Plan", "Start date", "End date", "Adult price (JPY)", "Child price (JPY)", "Status", "Notes"]);
+    r.appendRow(["Plan", "Start date", "End date", "Price (same currency as website)", "Child price (not used)", "Status", "Notes"]);
     r.setFrozenRows(1);
     r.getRange("B2:C500").setNumberFormat("yyyy/mm/dd");
     r.setColumnWidth(1, 360);

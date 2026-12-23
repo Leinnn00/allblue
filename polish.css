@@ -232,3 +232,6 @@ body > footer{background-color:var(--navy);color:#c9d9e6;}
 @media (max-width:860px){.want-badge{top:8px;left:8px;font-size:10.5px;padding:4px 9px;}}
 
 .want-q,.want-go,.concept-list li,.concept p{text-wrap:balance;word-break:auto-phrase;line-break:strict;}
+
+/* おすすめツアー：通常料金の取り消し線 */
+.tour-foot .price s{display:block;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.3;}

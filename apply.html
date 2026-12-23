@@ -233,27 +233,21 @@
 
   // 選んだ日の料金(日別ルール)を反映した合計
   function calcTotal(key) {
-    var info = key ? dayInfo(key) : {};
-    var ap = info.adult != null ? info.adult : plan.price;
-    var cp = info.child != null ? info.child : (plan.childPrice || 0);
-    var heads = ctx.adult + ctx.child;
-    var t = ap * ctx.adult + cp * ctx.child;
-    (plan.options || []).forEach(function (o) {
-      if (ctx.optIds.indexOf(o.id) !== -1) t += o.per === "person" ? o.price * heads : o.price;
-    });
-    return t;
+    return planQuote(plan, { count: ctx.adult, course: ctx.course, optIds: ctx.optIds }, key ? dayInfo(key).adult : null).total;
   }
 
   function renderSummary(key) {
     if (!plan || !ctx) return;
     var optNames = ctx.optIds.map(function (oid) {
       var o = (plan.options || []).filter(function (x) { return x.id === oid; })[0];
-      return o ? o.name : oid;
+      return o ? o.name + (o.price == null ? "(料金は要問合せ)" : "") : oid;
     });
-    var txt = (plan.unit === "台" ? "台数" : "大人") + ctx.adult + plan.unit;
-    if (ctx.child > 0) txt += " / 子供" + ctx.child + "名";
+    var course = planCourse(plan, ctx.course);
+    var txt = peopleWord(plan) + ctx.adult + plan.unit;
+    if (course) txt += " / " + plan.courseLabel + ":" + course.name;
+    (plan.fees || []).forEach(function (f) { txt += " / " + f.name + "込み"; });
     if (optNames.length) txt += " / オプション:" + optNames.join("、");
-    txt += " / 合計(目安) ¥" + calcTotal(key).toLocaleString("ja-JP");
+    txt += " / 合計(目安) " + money(plan, calcTotal(key));
     document.getElementById("summary").textContent = txt;
     document.getElementById("summaryBox").style.display = "block";
     summaryTxt = txt;
@@ -262,9 +256,9 @@
   if (plan) {
     tourTitle = plan.title;
     document.getElementById("tourName").textContent = plan.title;
-    var adult = params.get("adult"), child = params.get("child");
+    var adult = params.get("adult");
     if (adult) {
-      ctx = { adult: +adult, child: +(child || 0), optIds: (params.get("opts") || "").split(",").filter(Boolean) };
+      ctx = { adult: +adult, course: params.get("course") || "", optIds: (params.get("opts") || "").split(",").filter(Boolean) };
       renderSummary(null);
     }
   } else if (tour && tourNames[tour]) {
@@ -326,7 +320,7 @@
     return d >= earliest && d <= latest && (dayInfo(ymd(d)).status || "受付中") === "受付中";
   }
 
-  if (plan) document.getElementById("calPriceNote").textContent = "日付の下の数字は、" + (plan.unit === "台" ? "1台" : "大人1名") + "あたりの料金(税込・目安)です。";
+  if (plan) document.getElementById("calPriceNote").textContent = "日付の下の数字は、" + "1" + plan.unit + "あたりの料金(" + (plan.cur === "JPY" ? "円" : "フィリピンペソ") + "・目安)です。" + (plan.fees ? "別途料金は含みません。" : "");
 
   function renderCal() {
     document.getElementById("calMonth").textContent = view.getFullYear() + "年" + (view.getMonth() + 1) + "月";
@@ -343,7 +337,7 @@
       var sub = "", ng = "";
       if (inRange) {
         if (st !== "受付中") { sub = st; ng = " ng"; }
-        else if (plan) { sub = Number(info.adult != null ? info.adult : plan.price).toLocaleString("ja-JP"); }
+        else if (plan) { sub = Number(planBase(plan, ctx ? ctx.course : "", info.adult)).toLocaleString("ja-JP"); }
       }
       html += '<button type="button" class="cal-day' + (d.getDay() === 0 ? " sun" : d.getDay() === 6 ? " sat" : "") + (selected === key ? " sel" : "") + '" data-d="' + key + '"' + (bookable(d) ? "" : " disabled") + '><span class="dn">' + day + '</span><span class="dp' + ng + '">' + sub + "</span></button>";
     }
