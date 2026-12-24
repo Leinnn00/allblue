@@ -110,3 +110,38 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 /* カレンダー：いつもより安い日 */
 .cal-day .dp.deal{color:#C0392B;font-weight:700;}
 .cal-day.sel .dp.deal{color:inherit;}
+
+/* 詳細ページ：スライド横に写真をチラ見せ(押すと拡大)。PCは右に2枚、スマホは下に3枚 */
+.hero-wrap.has-peek{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:10px;}
+.peek{display:grid;grid-template-rows:1fr 1fr;gap:10px;height:380px;}
+.peek button{position:relative;min-width:0;min-height:0;padding:0;border:none;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--line);font-family:inherit;}
+.peek button:nth-child(3){display:none;}
+.peek img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.peek button:hover img{transform:scale(1.06);}
+.peek button:focus-visible{outline:3px solid var(--ocean);outline-offset:2px;}
+.peek .more{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,28,52,.42);color:#fff;font-weight:700;font-size:16px;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,20,40,.7);}
+.peek .more small{font-size:12.5px;font-weight:500;margin-top:2px;}
+.peek button:nth-child(2) .more,.peek button:only-child .more{display:flex;}
+.peek img[src$="swing.jpg"]{object-position:center 68%;}
+.peek img[src$="palm.jpg"]{object-position:center 62%;}
+@media (max-width:860px){
+  .hero-wrap.has-peek{grid-template-columns:minmax(0,1fr);gap:6px;}
+  .peek{grid-template-rows:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;height:84px;}
+  .peek button{border-radius:8px;}
+  .peek button:nth-child(3){display:block;}
+  .peek button:nth-child(2):not(:last-child) .more{display:none;}
+  .peek button:nth-child(3) .more{display:flex;}
+  .peek .more{font-size:12px;letter-spacing:0;}
+  .peek .more small{font-size:11px;}
+}
+.viewer{border:none;padding:0;background:none;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;overflow:hidden;}
+.viewer[open]{display:flex;align-items:center;justify-content:center;}
+.viewer::backdrop{background:rgba(5,18,32,.88);}
+.viewer img{max-width:92vw;max-height:88vh;border-radius:8px;cursor:pointer;}
+.viewer button{position:absolute;width:46px;height:46px;border:none;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);font-size:24px;line-height:1;cursor:pointer;}
+.v-prev{left:14px;top:calc(50% - 23px);}.v-next{right:14px;top:calc(50% - 23px);}.v-close{right:14px;top:14px;}
+.v-count{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#fff;font-size:14px;pointer-events:none;}
+/* 横長のスライドで縦長写真を切り抜く位置 */
+.detail-hero img[src$="blue_stairs.jpg"]{object-position:center 42%;}
+.detail-hero img[src$="beach_parasol.jpg"]{object-position:center 62%;}
+.detail-hero img[src$="garden.jpg"]{object-position:center 60%;}

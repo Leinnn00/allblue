@@ -6,6 +6,7 @@
    courses: 本数・日数・時間などの選択肢 [{ id, name, price, regular, days, group, label, sub }]
      group/label/sub は選択ボタンの見出し・大きい文字・小さい文字(無ければ name を表示)
    tiers: 1組の人数別の1名あたり料金 [{ min: 何名から, price }]
+   imgs: 上部のスライド写真 / gallery: スライド横にチラ見せし、押すと拡大する写真(無ければスライドだけ) [{ src, alt }]
    fees: 必ずかかる別途料金 [{ name, price, per }]
    options の per: "person"=人数分 / "group"=1つ分 / "personDay"=人数×日数 / "boat8"=8名ごとに1艇
      price: null は「料金はお問い合わせ」(合計に入れない) / checked: true は最初から選択
@@ -167,7 +168,16 @@ var PLANS = {
 
   "island-olango": {
     genre: "アイランドホッピング", genreUrl: "tours/island-packs.html",
-    title: "オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング", badge: "NEW", img: "photos/beach_hut.jpg",
+    title: "オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング", badge: "NEW", img: "photos/caribbean/beach_parasol.jpg",
+    imgs: ["photos/caribbean/beach_parasol.jpg", "photos/caribbean/garden.jpg", "photos/caribbean/blue_stairs.jpg", "photos/sardine_run.jpg"],
+    gallery: [
+      { src: "photos/caribbean/beach_parasol.jpg", alt: "パラソルとソファが並ぶビーチ" },
+      { src: "photos/caribbean/garden.jpg", alt: "芝生の広場とかやぶき屋根の建物" },
+      { src: "photos/caribbean/swing.jpg", alt: "海に面したブランコ" },
+      { src: "photos/caribbean/blue_stairs.jpg", alt: "空へ続く青い階段" },
+      { src: "photos/caribbean/palm.jpg", alt: "ヤシの木と青空" },
+      { src: "photos/sardine_run.jpg", alt: "イワシの群れ" }
+    ],
     facts: [["所要時間", "約6時間(仮)"], ["集合場所", "お泊りのホテル"], ["対象年齢", "制限なし"], ["催行人数", "1名〜"]],
     overview: "オランゴ島のカリビアンリゾートでのんびり過ごし、イワシの大群が渦を巻く「イワシトルネード」をスノーケリングで見に行くツアー。日本人インストラクターが同行します。※スケジュールなどの内容は仮のものです。",
     tags: ["オランゴ島", "イワシトルネード", "スノーケリング", "日本人インストラクター同行"],

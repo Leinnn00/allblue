@@ -158,7 +158,15 @@
   html += '<div class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="index.html#tours">ツアー一覧</a> ／ <a href="' + p.genreUrl + '">' + p.genre + '</a> ／ ' + p.title + '</div>';
   if (p.notice) html += '<div class="notice" style="background:#fdeaea;color:#a32d2d;font-weight:700;font-size:13.5px;">' + p.notice + '</div>';
   html += '<div class="notice">' + (p.cur === "JPY" ? "※ 内容・料金は仮のサンプルです" : "※ 料金はフィリピンペソ(₱)です。内容の一部は仮のサンプルです") + '</div>';
-  html += '<div class="detail-hero">' + (p.imgs || [p.img]).map(function(u){ return '<img class="slide" src="' + u + '" alt="' + p.title + '">'; }).join("") + '<div class="detail-hero-content">' + (p.badge ? '<div class="badge-row"><div class="badge">' + p.badge + '</div></div>' : '') + '<h1>' + p.title + '</h1></div></div>';
+  // スライド横(スマホは下)にチラ見せする写真。スライドに無い写真を優先
+  var peek = [];
+  if (p.gallery) {
+    var inSlide = function(g){ return (p.imgs || [p.img]).indexOf(g.src) !== -1; };
+    peek = p.gallery.filter(function(g){ return !inSlide(g); }).concat(p.gallery.slice(1).filter(inSlide)).slice(0, 3);
+  }
+  html += '<div class="hero-wrap' + (peek.length ? " has-peek" : "") + '"><div class="detail-hero">' + (p.imgs || [p.img]).map(function(u){ return '<img class="slide" src="' + u + '" alt="' + p.title + '">'; }).join("") + '<div class="detail-hero-content">' + (p.badge ? '<div class="badge-row"><div class="badge">' + p.badge + '</div></div>' : '') + '<h1>' + p.title + '</h1></div></div>';
+  html += (peek.length ? '<div class="peek">' + peek.map(function(g){ return '<button type="button" data-i="' + p.gallery.indexOf(g) + '" aria-label="写真を拡大：' + g.alt + '"><img src="' + g.src + '" alt=""><span class="more">他の写真を見る<small>全' + p.gallery.length + '枚</small></span></button>'; }).join("") + '</div>' : "") + '</div>';
+  if (p.gallery) html += '<dialog class="viewer" aria-label="写真"><img alt=""><button type="button" class="v-prev" aria-label="前の写真">‹</button><button type="button" class="v-next" aria-label="次の写真">›</button><button type="button" class="v-close" aria-label="閉じる">×</button><div class="v-count"></div></dialog>';
   html += '<div class="quickfacts">' + p.facts.map(function(f){ return '<div class="qf"><div class="label">' + f[0] + '</div><div class="value">' + f[1] + '</div></div>'; }).join("") + '</div>';
 
   html += '<div class="layout"><div>';
@@ -202,6 +210,22 @@
   html += '</div></div></div>';
   app.innerHTML = html;
   initSlider(app.querySelector(".detail-hero"), 5000);
+
+  // チラ見せの写真を押すと、その写真から拡大表示
+  if (p.gallery) {
+    var dlg = app.querySelector(".viewer"), big = dlg.querySelector("img"), cur = 0;
+    var show = function(i){ cur = (i + p.gallery.length) % p.gallery.length; big.src = p.gallery[cur].src; big.alt = p.gallery[cur].alt; dlg.querySelector(".v-count").textContent = (cur + 1) + " / " + p.gallery.length; };
+    app.querySelector(".peek").addEventListener("click", function(e){
+      var b = e.target.closest("button");
+      if (b) { show(+b.getAttribute("data-i")); dlg.showModal(); }
+    });
+    dlg.addEventListener("click", function(e){
+      if (e.target.className === "v-prev") show(cur - 1);
+      else if (e.target.className === "v-next" || e.target === big) show(cur + 1);
+      else dlg.close();
+    });
+    dlg.addEventListener("keydown", function(e){ if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  }
 
   function calc(){
     var n = parseInt(document.getElementById("adult").value, 10);
