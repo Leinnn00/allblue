@@ -171,9 +171,9 @@ p,.tour-feats > div,.about-feats .f{text-wrap:pretty;word-break:auto-phrase;line
 }
 
 /* concept band */
-.concept{position:relative;color:#fff;overflow:hidden;background:#0a5c94;text-shadow:0 1px 12px rgba(0,40,80,.45);}
-.concept-bg{position:absolute;inset:0;background-size:cover;background-position:center 12%;transform:scaleX(-1);}  /* 左右反転：文字の後ろに濃い青が来るように */
-.concept::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,50,108,.88) 0%,rgba(0,50,108,.66) 26%,rgba(0,50,108,0) 52%),linear-gradient(90deg,rgba(0,62,118,.35) 0%,rgba(0,62,118,.26) 55%,rgba(0,62,118,0) 80%);}
+.concept{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,#0f8ad8 0%,#0668be 50%,#004a9c 100%);text-shadow:0 1px 12px rgba(0,40,80,.45);}
+.concept-bg{position:absolute;inset:0;background-size:cover;background-position:center 54%;}
+.concept::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,58,124,.55) 0%,rgba(0,58,124,.38) 25%,rgba(0,58,124,0) 50%),linear-gradient(90deg,rgba(0,72,148,.14) 0%,rgba(0,72,148,.28) 30%,rgba(0,72,148,.46) 50%,rgba(0,72,148,.52) 68%,rgba(0,72,148,.26) 88%,rgba(0,72,148,.1) 100%);}
 .concept-in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:110px 24px 90px;}
 .concept-tag{font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.3em;color:#FFEDB3;font-weight:600;}
 .concept h2{font-size:52px;line-height:1.35;font-weight:900;letter-spacing:.04em;margin-top:18px;}
@@ -183,8 +183,8 @@ p,.tour-feats > div,.about-feats .f{text-wrap:pretty;word-break:auto-phrase;line
 .concept-list li span{display:block;font-family:'Poppins',sans-serif;font-size:30px;font-weight:500;color:#FFEDB3;margin-bottom:6px;letter-spacing:.02em;}
 @media (max-width:860px){
   .concept-in{padding:64px 22px 56px;}
-  .concept-bg{background-position:62% 30%;}
-  .concept::before{background:linear-gradient(180deg,rgba(0,62,118,.45),rgba(0,50,108,.72));}
+  .concept-bg{background-position:21.5% 50%;}
+  .concept::before{background:linear-gradient(180deg,rgba(0,62,128,.42),rgba(0,62,128,.6));}
   .concept h2{font-size:30px;}
   .concept p{font-size:14px;}
   .concept p br{display:none;}
