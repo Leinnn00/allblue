@@ -2,9 +2,10 @@
    プランデータ(ここを書き換えると plan.html / apply.html の表示・料金が変わります)
    料金の元データ: all blue新規料金表.xlsx (2026-12)。通貨はフィリピンペソ
    price: 販売価格 / regular: 通常料金(取り消し線で表示。無ければ書かない)
-   cur: "JPY" のプラン(ジンベエザメ・クルージング)は、まだ円の仮料金
+   cur: "JPY" のプラン(クルージング)は、まだ円の仮料金
    courses: 本数・日数・時間などの選択肢 [{ id, name, price, regular, days, group, label, sub }]
      group/label/sub は選択ボタンの見出し・大きい文字・小さい文字(無ければ name を表示)
+   tiers: 1組の人数別の1名あたり料金 [{ min: 何名から, price }]
    fees: 必ずかかる別途料金 [{ name, price, per }]
    options の per: "person"=人数分 / "group"=1つ分 / "personDay"=人数×日数 / "boat8"=8名ごとに1艇
      price: null は「料金はお問い合わせ」(合計に入れない) / checked: true は最初から選択
@@ -61,6 +62,8 @@ function CRUISE_TIMELINE_WATER(act) {
   return [["08:30", "ホテルお迎え"], ["09:00", "出港"], ["10:00", "クルージング"], ["10:40", act], ["12:00", "船上ランチ"], ["14:00", "帰港に向けて出発"], ["15:00", "帰港・ホテルへ送迎"]];
 }
 
+/* ジンベエザメ：1組の人数で1名あたりの料金が変わる(4プラン共通)。各プランの price は一番安い料金 */
+var JINBE_TIERS = [{ min: 1, price: 15000 }, { min: 2, price: 8000 }, { min: 3, price: 6500 }, { min: 4, price: 5500 }];
 var JINBE_OPTIONS = [];
 var JINBE_FAQ = [
   ["Q. 泳げなくても参加できますか？", "A. 泳ぎが苦手な方でも、ライフジャケットを使用するため問題なくご参加いただけます。"],
@@ -72,7 +75,7 @@ var PLANS = {
 
   "jinbe-tumalog-sumilon": {
     genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
-    title: "ジンベエザメ + ツマログの滝 + スミロン島ツアー", badge: "一番人気", img: "photos/jinbe.jpg",
+    title: "ジンベエザメ + ツマログの滝 + スミロン島ツアー", badge: "一番人気", img: "photos/jinbe_2.jpeg",
     facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "ジンベエザメとのスノーケリング、ツマログの滝、白い砂浜のスミロン島を1日で巡る欲張りプラン。感動・絶景・のんびりビーチ時間まで、セブ南部の魅力をぎゅっと詰め込んだ一番人気のコースです。",
     tags: ["遭遇率99%", "ツマログの滝", "スミロン島", "ホテル無料送迎"],
@@ -81,13 +84,13 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.9, reviews: 320, price: 10500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 4.9, reviews: 320, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
 
   "jinbe-tumalog": {
     genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
-    title: "ジンベエザメ・ツマログの滝ツアー", badge: "定番", img: "photos/jinbe.jpg",
+    title: "ジンベエザメ・ツマログの滝ツアー", badge: "定番", img: "photos/jinbe_2.jpeg",
     facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "セブ島オスロブで、世界最大の魚「ジンベエザメ」と一緒に泳ぐ感動体験。遭遇率は驚異の99%。日本人インストラクターがすぐそばで決定的瞬間を撮影します。泳いだ後はツマログの滝で涼しく遊べる、満足度の高い定番プランです。",
     tags: ["遭遇率99%", "水中写真無料", "ホテル無料送迎", "日本人インストラクター同行"],
@@ -96,13 +99,13 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.9, reviews: 612, price: 8500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 4.9, reviews: 612, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
 
   "jinbe-kawasan": {
     genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
-    title: "ジンベエザメ・カワサン滝ツアー", badge: "", img: "photos/jinbe.jpg",
+    title: "ジンベエザメ・カワサン滝ツアー", badge: "", img: "photos/jinbe_2.jpeg",
     facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "ジンベエザメとのスノーケリングに、セブ島を代表する絶景スポット・カワサン滝をセットにした1日プラン。エメラルドグリーンの滝つぼで泳げる、人気のコースです。",
     tags: ["遭遇率99%", "カワサン滝", "ホテル無料送迎", "日本人インストラクター同行"],
@@ -111,15 +114,15 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.9, reviews: 540, price: 8500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 4.9, reviews: 540, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: [
-      { id: "canyoning", name: "キャニオニング", price: 3000, per: "person" }
+      { id: "canyoning", name: "キャニオニング", price: null, per: "person" }
     ]
   },
 
   "jinbe-sumilon": {
     genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
-    title: "ジンベエザメ + スミロン島ツアー", badge: "", img: "photos/jinbe.jpg",
+    title: "ジンベエザメ + スミロン島ツアー", badge: "", img: "photos/jinbe_2.jpeg",
     facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "ジンベエザメとのスノーケリングに、真っ白な砂浜が広がるスミロン島をセットにした1日プラン。透明度抜群の海でのんびり過ごせる、リゾート気分たっぷりのコースです。",
     tags: ["遭遇率99%", "スミロン島", "ホテル無料送迎", "日本人インストラクター同行"],
@@ -128,7 +131,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.8, reviews: 210, price: 9500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 4.8, reviews: 210, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
 
@@ -544,16 +547,19 @@ function planCourse(plan, id) {
   return cs.filter(function (c) { return c.id === id; })[0] || cs[0] || null;
 }
 function peopleWord(plan) { return plan.unit === "名" ? "人数" : plan.unit + "数"; }
-/* override: 日別料金(スプレッドシートの Price Rules)。コースがあるプランでは、先頭コースの料金だけを上書きする */
-function planBase(plan, courseId, override) {
+/* override: 日別料金(スプレッドシートの Price Rules)。コースがあるプランでは、先頭コースの料金だけを上書きする。
+   人数別料金(tiers)のプランでは、その日は人数に関係なく override が1名あたりの料金になる */
+function planBase(plan, courseId, override, count) {
   var c = planCourse(plan, courseId);
   if (override != null && (!c || c === plan.courses[0])) return override;
-  return c ? c.price : plan.price;
+  if (c) return c.price;
+  if (plan.tiers && count) return plan.tiers.filter(function (t) { return count >= t.min; }).pop().price;
+  return plan.price;
 }
 /* sel: { count, course, optIds } */
 function planQuote(plan, sel, override) {
   var c = planCourse(plan, sel.course), n = sel.count, days = (c && c.days) || plan.days || 1;
-  var base = planBase(plan, sel.course, override), lines = [], total = 0;
+  var base = planBase(plan, sel.course, override, n), lines = [], total = 0;
   function add(label, amt) { lines.push([label, amt]); if (amt != null) total += amt; }
   function qty(per) { return per === "person" ? n : per === "personDay" ? n * days : per === "boat8" ? Math.ceil(n / 8) : 1; }
   add((c ? c.name : "料金") + " × " + n + plan.unit, base * n);

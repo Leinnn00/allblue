@@ -98,3 +98,15 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 /* 合計の内訳：金額は折り返さず右に揃える */
 .total .lines > div{display:flex;justify-content:space-between;gap:14px;}
 .total .lines > div span:last-child{white-space:nowrap;flex:none;}
+
+/* 人数別料金の表 */
+.tiers{padding:6px 0 14px;}
+.tier{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;border:1.5px solid var(--line);border-bottom-width:0;font-size:14px;background:#fff;}
+.tier:nth-child(2){border-radius:10px 10px 0 0;}
+.tier:last-child{border-radius:0 0 10px 10px;border-bottom-width:1.5px;}
+.tier small{font-weight:400;color:var(--muted);}
+.tier.on{background:var(--navy);color:#fff;}
+.tier.on small{color:#fff;}
+/* カレンダー：いつもより安い日 */
+.cal-day .dp.deal{color:#C0392B;font-weight:700;}
+.cal-day.sel .dp.deal{color:inherit;}

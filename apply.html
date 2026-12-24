@@ -320,7 +320,7 @@
     return d >= earliest && d <= latest && (dayInfo(ymd(d)).status || "受付中") === "受付中";
   }
 
-  if (plan) document.getElementById("calPriceNote").textContent = "日付の下の数字は、" + "1" + plan.unit + "あたりの料金(" + (plan.cur === "JPY" ? "円" : "フィリピンペソ") + "・目安)です。" + (plan.fees ? "別途料金は含みません。" : "");
+  if (plan) document.getElementById("calPriceNote").textContent = "日付の下の数字は、" + (plan.tiers && ctx ? ctx.adult + "名でお申し込みの場合の、" : "") + "1" + plan.unit + "あたりの料金(" + (plan.cur === "JPY" ? "円" : "フィリピンペソ") + "・目安)です。" + (plan.fees ? "別途料金は含みません。" : "");
 
   function renderCal() {
     document.getElementById("calMonth").textContent = view.getFullYear() + "年" + (view.getMonth() + 1) + "月";
@@ -337,7 +337,11 @@
       var sub = "", ng = "";
       if (inRange) {
         if (st !== "受付中") { sub = st; ng = " ng"; }
-        else if (plan) { sub = Number(planBase(plan, ctx ? ctx.course : "", info.adult)).toLocaleString("ja-JP"); }
+        else if (plan) { 
+          var cid = ctx ? ctx.course : "", cnt = ctx ? ctx.adult : null, pr = planBase(plan, cid, info.adult, cnt);
+          sub = Number(pr).toLocaleString("ja-JP") + (plan.tiers && !cnt && info.adult == null ? "〜" : "");
+          if (pr < planBase(plan, cid, null, cnt)) ng = " deal";
+        }
       }
       html += '<button type="button" class="cal-day' + (d.getDay() === 0 ? " sun" : d.getDay() === 6 ? " sat" : "") + (selected === key ? " sel" : "") + '" data-d="' + key + '"' + (bookable(d) ? "" : " disabled") + '><span class="dn">' + day + '</span><span class="dp' + ng + '">' + sub + "</span></button>";
     }

@@ -171,19 +171,20 @@ p,.tour-feats > div,.about-feats .f{text-wrap:pretty;word-break:auto-phrase;line
 }
 
 /* concept band */
-.concept{position:relative;color:#fff;overflow:hidden;background:#16283a;}
-.concept-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;}
-.concept::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,28,42,.82) 0%,rgba(14,28,42,.55) 55%,rgba(14,28,42,.25) 100%);}
+.concept{position:relative;color:#fff;overflow:hidden;background:#0a5c94;text-shadow:0 1px 12px rgba(0,40,80,.45);}
+.concept-bg{position:absolute;inset:0;background-size:cover;background-position:center 62%;}
+.concept::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,58,112,.55) 0%,rgba(0,58,112,0) 48%),linear-gradient(90deg,rgba(0,62,118,.62) 0%,rgba(0,62,118,.34) 50%,rgba(0,62,118,0) 85%);}
 .concept-in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:110px 24px 90px;}
-.concept-tag{font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.3em;color:#F3DDA0;font-weight:600;}
+.concept-tag{font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:.3em;color:#FFEDB3;font-weight:600;}
 .concept h2{font-size:52px;line-height:1.35;font-weight:900;letter-spacing:.04em;margin-top:18px;}
-.concept p{margin-top:24px;font-size:16px;line-height:2;max-width:620px;color:rgba(255,255,255,.92);}
+.concept p{margin-top:24px;font-size:16px;line-height:2;max-width:620px;color:#fff;}
 .concept-list{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
-.concept-list li{border-top:1px solid rgba(255,255,255,.45);padding-top:16px;font-size:16px;font-weight:700;line-height:1.6;letter-spacing:.04em;}
-.concept-list li span{display:block;font-family:'Poppins',sans-serif;font-size:30px;font-weight:500;color:#F3DDA0;margin-bottom:6px;letter-spacing:.02em;}
+.concept-list li{border-top:1px solid rgba(255,255,255,.7);padding-top:16px;font-size:16px;font-weight:700;line-height:1.6;letter-spacing:.04em;}
+.concept-list li span{display:block;font-family:'Poppins',sans-serif;font-size:30px;font-weight:500;color:#FFEDB3;margin-bottom:6px;letter-spacing:.02em;}
 @media (max-width:860px){
   .concept-in{padding:64px 22px 56px;}
-  .concept::before{background:linear-gradient(180deg,rgba(14,28,42,.78),rgba(14,28,42,.6));}
+  .concept-bg{background-position:85% 62%;}
+  .concept::before{background:linear-gradient(180deg,rgba(0,62,118,.62),rgba(0,58,112,.6));}
   .concept h2{font-size:30px;}
   .concept p{font-size:14px;}
   .concept p br{display:none;}
@@ -207,7 +208,7 @@ body > :where(section,div):not(.hero):not(.sticky-cta):not([class*="sec-"]):not(
 
 /* ABOUT: 背景の写真は固定、カードだけスクロールして被さる/隠れる */
 #about{background:#16283a;padding:120px 0;clip-path:inset(0);}
-#about::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(14,28,42,.45),rgba(14,28,42,.45)),url('photos/jinbe.jpg') center/cover no-repeat;}
+#about::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(14,28,42,.45),rgba(14,28,42,.45)),url('photos/jinbe_2.jpeg') center/cover no-repeat;}
 @media (max-width:860px){#about{padding:64px 0;}}
 @media (prefers-reduced-motion:reduce){#about::before{position:absolute;}}
 
@@ -235,3 +236,4 @@ body > footer{background-color:var(--navy);color:#c9d9e6;}
 
 /* おすすめツアー：通常料金の取り消し線 */
 .tour-foot .price s{display:block;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.3;}
+.tour-foot .price small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);line-height:1.4;}

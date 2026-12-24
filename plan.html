@@ -179,7 +179,13 @@
       return head + '<label class="course"><input type="radio" name="course" value="' + c.id + '"' + (i === 0 ? " checked" : "") + '><span class="cname">' + (c.label || c.name) + (c.sub ? '<small>' + c.sub + '</small>' : "") + '</span><span class="cprice">' + was(c) + yen(c.price) + '</span></label>';
     }).join("") + '</div>';
   }
-  html += '<div class="row"><div>' + peopleWord(p) + '<small id="unitPrice"></small></div><select id="adult">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '">' + n + p.unit + '</option>'; }).join("") + '</select></div>';
+  if (p.tiers) {
+    html += '<div class="tiers"><div class="course-title">1組の人数で、1名あたりの料金が変わります</div>' + p.tiers.map(function(t, i){
+      var next = p.tiers[i + 1];
+      return '<div class="tier" data-min="' + t.min + '"><span>' + t.min + '名' + (next ? (next.min - t.min > 1 ? "〜" + (next.min - 1) + "名" : "") : "以上") + '</span><b>' + yen(t.price) + '<small> / 名</small></b></div>';
+    }).join("") + '</div>';
+  }
+  html += '<div class="row"><div>' + peopleWord(p) + '<small id="unitPrice"></small></div><select id="adult">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '"' + (p.tiers && n === 2 ? " selected" : "") + '>' + n + p.unit + '</option>'; }).join("") + '</select></div>';
   (p.fees || []).forEach(function(f){
     html += '<div class="row"><div>' + f.name + '<small>別途必要・' + PER[f.per] + '</small></div><div>' + yen(f.price) + '</div></div>';
   });
@@ -203,7 +209,11 @@
     var c = planCourse(p, cEl ? cEl.value : "");
     var chosen = opts.filter(function(o){ var el = document.querySelector('.optchk[value="' + o.id + '"]'); return el && el.checked; }).map(function(o){ return o.id; });
     var q = planQuote(p, { count: n, course: c ? c.id : "", optIds: chosen });
-    document.getElementById("unitPrice").innerHTML = was(c || p) + yen(c ? c.price : p.price) + " / " + p.unit;
+    document.getElementById("unitPrice").innerHTML = was(c || p) + yen(planBase(p, c ? c.id : "", null, n)) + " / " + p.unit;
+    if (p.tiers) {
+      var hit = p.tiers.filter(function(t){ return n >= t.min; }).pop().min;
+      Array.prototype.forEach.call(document.querySelectorAll(".tier"), function(el){ el.classList.toggle("on", +el.getAttribute("data-min") === hit); });
+    }
     document.getElementById("lines").innerHTML = q.lines.map(function(l){ return "<div><span>" + l[0] + "</span><span>" + (l[1] == null ? "要問合せ" : yen(l[1])) + "</span></div>"; }).join("");
     document.getElementById("sum").textContent = yen(q.total);
     document.getElementById("book").href = "apply.html?tour=" + encodeURIComponent(id) + "&adult=" + n + (c ? "&course=" + c.id : "") + "&opts=" + chosen.join(",");
