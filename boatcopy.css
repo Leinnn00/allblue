@@ -1,0 +1,33 @@
+/* キャッチコピーの帯(ボート版)：巨大な ALL BLUE の手前に、ボートの3人が出てくる */
+.boatcopy{--h:clamp(640px,min(56.25vw,calc(100vh - 72px)),1080px);--iw:max(100vw,calc(var(--h)*1.6));--ty:clamp(26px,3vw,60px);position:relative;height:var(--h);overflow:hidden;background:#0a3f9c;color:#fff}
+.bc-pic{position:absolute;inset:0}
+.bc-photo,.bc-cut{position:absolute;max-width:none;width:var(--iw);height:calc(var(--iw)*.75);right:0;top:calc(var(--ty) - var(--iw)*.14)}
+.bc-cut{filter:drop-shadow(.3vw .7vw 1.1vw rgba(0,30,100,.38))}
+.bc-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,80,200,.5) 0%,rgba(0,84,205,.28) 35%,rgba(0,60,170,0) 60%)}
+.bc-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,40,140,.5),rgba(0,40,140,0) 46%),linear-gradient(0deg,rgba(0,24,100,.66),rgba(0,24,100,0) 34%)}
+.bc-fade{display:none}
+.bc-type{position:absolute;left:3vw;width:94vw;top:var(--ty);overflow:visible}
+.bc-type.two{display:none}
+.bc-type text{font-family:Poppins,"Arial Black",sans-serif;font-weight:700;fill:#fff}
+.bc-copy{position:absolute;z-index:1;left:5vw;bottom:clamp(26px,calc(var(--h)*.05),56px);text-shadow:0 2px 20px rgba(0,30,100,.5)}
+.boatcopy h2{font-size:clamp(38px,min(calc(var(--h)*.067),4vw),74px);line-height:1.33;font-weight:900;letter-spacing:.02em;font-feature-settings:"palt"}
+.boatcopy h2 span{display:block;white-space:nowrap}
+.boatcopy p{margin-top:clamp(12px,calc(var(--h)*.024),30px);font-size:clamp(14px,calc(var(--h)*.0185),18px);line-height:1.75;font-weight:500}
+.boatcopy ul{list-style:none;margin:clamp(10px,calc(var(--h)*.017),20px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,auto);gap:5px 30px;justify-content:start}
+.boatcopy li{display:flex;gap:10px;align-items:baseline;font-size:clamp(14px,calc(var(--h)*.0185),18px);font-weight:700;line-height:1.6;white-space:nowrap}
+.boatcopy li span{font-family:Poppins,sans-serif;font-weight:600;color:#FFE08A}
+@media (max-width:860px){
+  .boatcopy{height:auto;background:#06307f}
+  .bc-pic{position:relative;inset:auto;height:148vw;overflow:hidden}
+  .bc-photo,.bc-cut{width:205vw;height:153.75vw;right:auto;left:-76vw;top:0}
+  .bc-type{display:none}
+  .bc-type.two{display:block;left:6vw;width:88vw;top:5vw}
+  .bc-tint{background:linear-gradient(180deg,rgba(0,80,200,.5) 0%,rgba(0,84,205,.3) 40%,rgba(0,60,170,0) 58%)}
+  .bc-shade{display:none}
+  .bc-fade{display:block;position:absolute;inset:0;background:linear-gradient(0deg,#06307f 8%,rgba(6,48,127,.92) 24%,rgba(6,48,127,0) 46%)}
+  .bc-copy{position:relative;left:auto;bottom:auto;margin-top:-41vw;padding:0 22px 52px}
+  .boatcopy h2{font-size:clamp(32px,10.4vw,58px)}
+  .boatcopy p{margin-top:16px;font-size:15px;line-height:1.9}.boatcopy p br{display:none}
+  .boatcopy ul{grid-template-columns:repeat(2,1fr);gap:16px 12px;margin-top:22px}
+  .boatcopy li{display:block;font-size:13.5px;letter-spacing:0;line-height:1.45}.boatcopy li span{display:block;font-size:20px}
+}

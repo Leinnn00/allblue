@@ -145,3 +145,5 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 .detail-hero img[src$="blue_stairs.jpg"]{object-position:center 42%;}
 .detail-hero img[src$="beach_parasol.jpg"]{object-position:center 62%;}
 .detail-hero img[src$="garden.jpg"]{object-position:center 60%;}
+/* スマホのヘッダー：ロゴとLINEボタンがくっつかないように */
+@media (max-width:480px){.nav{gap:8px;flex-wrap:nowrap;padding-left:18px;padding-right:18px;}.nav .brand{flex:none;}.nav .brand img{height:32px !important;}.nav .btn-line{font-size:11.5px;letter-spacing:0;padding:9px 12px;white-space:nowrap;}}
