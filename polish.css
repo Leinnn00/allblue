@@ -210,8 +210,8 @@ body > :where(section,div):not(.hero):not(.sticky-cta):not([class*="sec-"]):not(
 @media (max-width:860px){.hero .hero-logo{width:min(300px,74vw);}.hero h1.hero-catch{font-size:19px;margin-top:14px;}}
 
 /* ABOUT: 背景の写真は固定、カードだけスクロールして被さる/隠れる */
-#about{background:#16283a;padding:120px 0;clip-path:inset(0);}
-#about::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(14,28,42,.45),rgba(14,28,42,.45)),url('photos/jinbe_2.jpeg') center/cover no-repeat;}
+#about{background:#0f5fae;padding:120px 0;clip-path:inset(0);}
+#about::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,70,170,.16),rgba(0,70,170,.16)),url('photos/jinbe_2.jpeg') center/cover no-repeat;}
 @media (max-width:860px){#about{padding:64px 0;}}
 @media (prefers-reduced-motion:reduce){#about::before{position:absolute;}}
 
@@ -245,3 +245,10 @@ body > footer{background-color:var(--navy);color:#c9d9e6;}
 @media (max-width:480px){.nav{gap:8px;flex-wrap:nowrap;padding-left:18px;padding-right:18px;}.nav .brand{flex:none;}.nav .brand img{height:32px !important;}.nav .btn-line{font-size:11.5px;letter-spacing:0;padding:9px 12px;white-space:nowrap;}}
 /* スマホ：順位の丸がラベルの文字にかぶらないように */
 @media (max-width:860px){#ranking .tour-photo .badge{left:auto;right:10px;}}
+/* ABOUTの枠：紺 → 明るい海の青 */
+.about{background:linear-gradient(155deg,#1c7cc4 0%,#1668b0 55%,#12589b 100%);box-shadow:0 24px 60px rgba(0,40,110,.28);}
+.about p{color:#fff;}
+.about .sec-tag{color:#FFE9A8 !important;}
+.about .a-sign{color:#FFE9A8;}
+.about p.a-quote{border-left-color:#FFD25E;}
+.about-feats .f{background:rgba(255,255,255,.16);}
