@@ -16,6 +16,7 @@
     w.forEach(function (s, i) {
       var next = w[i + 1] || "", prev = w[i - 1] || "", fresh;
       if (!cur || stick) fresh = false;                                     // 「お」「(」「+」の直後は離さない
+      else if (/all[\s\u00a0]$/i.test(cur) && /^blue/i.test(s)) { cur = cur.replace(/[\s\u00a0]$/, "\u00a0"); fresh = false; }  // 店名は切らない
       else if (CLOSE.test(s)) fresh = false;                                // 句読点は前につける
       else if (/[、。！？!?」』）)】｜\s]$/.test(cur)) fresh = true;         // 句読点のあとは切ってよい
       else if (/^[おご]$/.test(s) && /^[一-龥々]/.test(next)) fresh = true;  // お任せ、ご案内
