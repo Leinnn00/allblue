@@ -322,7 +322,7 @@
   }
 </style>
 <link rel="stylesheet" href="theme.css?v=1227a">
-<link rel="stylesheet" href="polish.css?v=1227a">
+<link rel="stylesheet" href="polish.css?v=1227c">
 <link rel="stylesheet" href="boatcopy.css?v=1227a">
 </head>
 <body>
@@ -506,7 +506,8 @@
       <h2 class="sec-title">現地の様子をお届け</h2>
       <p class="sec-desc">ツアーの様子や、セブの海の日常を、Instagramで発信しています。</p>
     </div>
-    <div class="ig-grid" id="igGrid"></div>
+    <div class="ig-grid swipe" id="igGrid"></div>
+    <p class="swipe-hint">横にスライドすると、ほかの投稿も見られます</p>
     <div class="ig-more"><a class="ig-btn" href="https://www.instagram.com/all_blue_cebu/" target="_blank" rel="noopener">Instagramをもっと見る &nbsp;@all_blue_cebu</a></div>
   </div>
 </section>
@@ -517,7 +518,7 @@
       <div class="sec-tag">VOICE</div>
       <h2 class="sec-title">お客様の声</h2>
     </div>
-    <div class="review-grid">
+    <div class="review-grid swipe">
       <div class="review-card">
         <p class="review-text">初めてのダイビングでしたが、スタッフさんが優しく丁寧に教えてくれて安心でした。ジンベエザメと泳げて一生の思い出になりました！</p>
         <div class="review-who"><div class="avatar">M.K</div><div><div class="name">M.Kさん</div><div class="trip">夫婦旅行・体験ダイビング</div></div></div>
@@ -531,6 +532,7 @@
         <div class="review-who"><div class="avatar">R.S</div><div><div class="name">R.Sさん</div><div class="trip">語学留学・PADI講習</div></div></div>
       </div>
     </div>
+    <p class="swipe-hint">横にスライドすると、ほかの感想も見られます</p>
   </div>
 </section>
 
@@ -619,7 +621,10 @@
       bq.setAttribute("data-instgrm-permalink", url);
       bq.setAttribute("data-instgrm-version", "14");
       bq.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener">Instagramで見る</a>';
-      grid.appendChild(bq);
+      var item = document.createElement("div");
+      item.className = "ig-item";
+      item.appendChild(bq);
+      grid.appendChild(item);
     });
     // 表示位置の近くまでスクロールされたときに、Instagramのスクリプトを読み込む(ページを軽くするため)
     function load() {
