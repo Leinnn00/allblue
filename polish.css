@@ -243,8 +243,8 @@ body > footer{background-color:var(--navy);color:#c9d9e6;}
 .concept .concept-list li{word-break:keep-all;text-wrap:wrap;}
 /* スマホのヘッダー：ロゴとLINEボタンがくっつかないように */
 @media (max-width:480px){.nav{gap:8px;flex-wrap:nowrap;padding-left:18px;padding-right:18px;}.nav .brand{flex:none;}.nav .brand img{height:32px !important;}.nav .btn-line{font-size:11.5px;letter-spacing:0;padding:9px 12px;white-space:nowrap;}}
-/* スマホ：順位の丸がラベルの文字にかぶらないように */
-@media (max-width:860px){#ranking .tour-photo .badge{left:auto;right:10px;}}
+/* 順位の丸がラベルの文字にかぶらないように、ラベルは右上へ */
+#ranking .tour-photo .badge{left:auto;right:12px;}
 /* ABOUTの枠：紺 → 明るい海の青 */
 .about{background:linear-gradient(155deg,#1c7cc4 0%,#1668b0 55%,#12589b 100%);box-shadow:0 24px 60px rgba(0,40,110,.28);}
 .about p{color:#fff;}
@@ -252,3 +252,27 @@ body > footer{background-color:var(--navy);color:#c9d9e6;}
 .about .a-sign{color:#FFE9A8;}
 .about p.a-quote{border-left-color:#FFD25E;}
 .about-feats .f{background:rgba(255,255,255,.16);}
+/* スタッフ紹介：完成カードを並べる。PCは3枚×2段、スマホは横スライド。押すと拡大 */
+.staff-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.staff-pic{display:block;padding:0;border:0;background:none;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 10px 28px rgba(15,40,70,.14);transition:transform .35s,box-shadow .35s;}
+.staff-pic img{display:block;width:100%;height:auto;}
+.staff-pic:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(15,40,70,.22);}
+.staff-pic:focus-visible{outline:3px solid var(--ocean);outline-offset:3px;}
+.staff-hint{display:none;}
+.staff-view{border:0;padding:0;background:none;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;overflow:hidden;}
+.staff-view[open]{display:flex;align-items:center;justify-content:center;}
+.staff-view::backdrop{background:rgba(5,18,32,.86);}
+.staff-view img{max-width:min(92vw,820px);max-height:92vh;max-height:92dvh;width:auto;height:auto;border-radius:12px;cursor:pointer;}
+.staff-view button{position:absolute;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--navy);font-size:24px;line-height:1;cursor:pointer;}
+.staff-view .sv-prev{left:14px;top:calc(50% - 23px);}.staff-view .sv-next{right:14px;top:calc(50% - 23px);}.staff-view .sv-close{right:14px;top:14px;}
+@media (max-width:860px){
+  .staff-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 22px;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .staff-row::-webkit-scrollbar{display:none;}
+  .staff-pic{flex:0 0 min(80vw,420px);scroll-snap-align:center;}
+  .staff-pic:hover{transform:none;}
+  .staff-hint{display:block;text-align:center;font-size:12.5px;color:var(--muted);}
+}
+@media (prefers-reduced-motion:reduce){.staff-pic{transition:none;}}
+/* おすすめツアーの写真枠：看板の文字や人の顔が切れない高さに */
+#ranking .tour-photo{height:auto;aspect-ratio:9/5;}
+#ranking .tour-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}

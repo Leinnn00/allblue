@@ -31,4 +31,22 @@
     '<a class="sc-line" href="https://line.me/R/ti/p/@513pefsy" target="_blank" rel="noopener">LINEで問い合わせる</a>' +
     '<a class="sc-mail" href="' + base + 'apply.html">メールで問い合わせ</a>';
   d.body.appendChild(bar);
+
+  /* 3) スタッフ紹介：カードを押すと大きく表示 */
+  var pics = [].slice.call(d.querySelectorAll(".staff-pic"));
+  if (pics.length && window.HTMLDialogElement) {
+    var dlg = d.createElement("dialog"), at = 0;
+    dlg.className = "staff-view"; dlg.setAttribute("aria-label", "スタッフ紹介");
+    dlg.innerHTML = '<img alt=""><button type="button" class="sv-prev" aria-label="前のスタッフ">‹</button><button type="button" class="sv-next" aria-label="次のスタッフ">›</button><button type="button" class="sv-close" aria-label="閉じる">×</button>';
+    d.body.appendChild(dlg);
+    var big = dlg.querySelector("img");
+    var show = function (n) { at = (n + pics.length) % pics.length; var s = pics[at].querySelector("img"); big.src = s.src; big.alt = s.alt; };
+    pics.forEach(function (p, n) { p.addEventListener("click", function () { show(n); dlg.showModal(); }); });
+    dlg.addEventListener("click", function (e) {
+      if (e.target.className === "sv-prev") show(at - 1);
+      else if (e.target.className === "sv-next" || e.target === big) show(at + 1);
+      else dlg.close();
+    });
+    dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+  }
 })();

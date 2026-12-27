@@ -147,3 +147,9 @@ header{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) bl
 .detail-hero img[src$="garden.jpg"]{object-position:center 60%;}
 /* スマホのヘッダー：ロゴとLINEボタンがくっつかないように */
 @media (max-width:480px){.nav{gap:8px;flex-wrap:nowrap;padding-left:18px;padding-right:18px;}.nav .brand{flex:none;}.nav .brand img{height:32px !important;}.nav .btn-line{font-size:11.5px;letter-spacing:0;padding:9px 12px;white-space:nowrap;}}
+/* 一覧ページの上に置く大きなバナー(押すとLINEへ) */
+.page-banner{display:block;margin:0 0 28px;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(15,40,70,.18);transition:transform .35s,box-shadow .35s;}
+.page-banner img{display:block;width:100%;height:auto;}
+.page-banner:hover{transform:translateY(-4px);box-shadow:0 24px 54px rgba(15,40,70,.26);}
+.page-banner:focus-visible{outline:3px solid var(--ocean);outline-offset:3px;}
+@media (max-width:860px){.page-banner{margin:0 -16px 22px;border-radius:12px;}}

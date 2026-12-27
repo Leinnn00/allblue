@@ -5,6 +5,7 @@
    cur: "JPY" のプラン(クルージング)は、まだ円の仮料金
    courses: 本数・日数・時間などの選択肢 [{ id, name, price, regular, days, group, label, sub }]
      group/label/sub は選択ボタンの見出し・大きい文字・小さい文字(無ければ name を表示)
+   rating / reviews: 口コミの星と件数。reviews が 0 なら表示しない(本物の数字が用意できたら入れる)
    tiers: 1組の人数別の1名あたり料金 [{ min: 何名から, price }]
    imgs: 上部のスライド写真 / gallery: スライド横にチラ見せし、押すと拡大する写真(無ければスライドだけ) [{ src, alt }]
    fees: 必ずかかる別途料金 [{ name, price, per }]
@@ -85,7 +86,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.9, reviews: 320, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
 
@@ -100,7 +101,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.9, reviews: 612, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
 
@@ -115,7 +116,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.9, reviews: 540, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: [
       { id: "canyoning", name: "キャニオニング", price: null, per: "person" }
     ]
@@ -132,7 +133,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
-    rating: 4.8, reviews: 210, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
 
@@ -147,7 +148,7 @@ var PLANS = {
     included: ["ホテル往復送迎(マクタン島内)", "シュノーケリング器材レンタル", "BBQランチ(フルーツ盛り合わせ付き)", "フリードリンク(お菓子付き)", "日本人インストラクター同行", "入場料・保険料"],
     excluded: ["個人的な飲食代", "お酒(オプションで飲み放題)", "ダイビング・マリンスポーツ(オプション)"],
     faq: [["Q. ダイビングやマリンスポーツも追加できますか？", "A. はい。体験ダイビングや、パラセーリング・バナナボートなどのマリンスポーツをオプションで追加いただけます。"], ["Q. お酒は飲めますか？", "A. オプションでお酒を含むフリードリンク(飲み放題)にアップグレードできます。"], ["Q. 子供も参加できますか？", "A. はい、お子様も参加いただけます。料金は大人と同じです。"]],
-    rating: 4.8, reviews: 487, price: 5500, regular: 6000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 5500, regular: 6000, childPrice: null, unit: "名", peopleLabel: "人数",
     options: ISLAND_OPTIONS
   },
 
@@ -162,7 +163,7 @@ var PLANS = {
     included: ["ホテル往復送迎(マクタン島内)", "シュノーケリング器材レンタル", "BBQランチ(フルーツ盛り合わせ付き)", "フリードリンク(お菓子付き)", "日本人インストラクター同行", "入場料・保険料"],
     excluded: ["個人的な飲食代", "お酒(オプションで飲み放題)", "ダイビング・マリンスポーツ(オプション)"],
     faq: [["Q. 2島と3島の違いは？", "A. 3島コースはナルスアン島散策が加わります。2島コースは移動が少なく、ゆったり過ごせます。"], ["Q. お酒は飲めますか？", "A. オプションでお酒を含むフリードリンク(飲み放題)にアップグレードできます。"]],
-    rating: 4.8, reviews: 160, price: 4500, regular: 5000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 4500, regular: 5000, childPrice: null, unit: "名", peopleLabel: "人数",
     options: ISLAND_OPTIONS
   },
 
@@ -202,7 +203,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "ダイビング(コースの本数)", "日本人インストラクター同行", "ランチ", "保険料"],
     excluded: ["個人的な飲食代", "器材フルレンタル(1日1,000ペソ)", "入海料・出港税(1日400ペソ)", "追加ダイブ(オプション)"],
     faq: [["Q. ブランクがあっても潜れますか？", "A. 久しぶりの方は、インストラクターが安全に配慮してご案内します。ご不安な点は事前にご相談ください。"], NIGHT_FAQ, COMMON_PICKUP_FAQ],
-    rating: 4.9, reviews: 355, price: 4500, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 4500, childPrice: null, unit: "名", peopleLabel: "人数",
     courseLabel: "コース",
     courses: [
       { id: "d2", group: "オランゴ島 / ヒルトゥガン島", label: "2dive", sub: "1日", name: "オランゴ島/ヒルトゥガン島 2dive", price: 4500, days: 1 },
@@ -226,7 +227,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "ダイビング(コースの本数)", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "器材フルレンタル(1日1,000ペソ)", "追加ダイブ(オプション)"],
     faq: [["Q. 器材は持ち込めますか？", "A. もちろん可能です。オプションの「器材フルレンタル」のチェックを外してください。"], NIGHT_FAQ, COMMON_PICKUP_FAQ],
-    rating: 4.8, reviews: 210, price: 4000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 4000, childPrice: null, unit: "名", peopleLabel: "人数",
     courseLabel: "コース",
     courses: [
       { id: "d2", label: "2dive", sub: "1日", name: "2dive", price: 4000, days: 1 },
@@ -262,7 +263,7 @@ var PLANS = {
     included: ["器材一式レンタル", "講習・海洋実習(計4ダイブ)", "水中写真データ", "ホテル往復送迎", "保険料"],
     excluded: ["教科書・申請代(PADI 6,700 ペソ)", "個人的な飲食代"],
     faq: [["Q. 泳げなくても取得できますか？", "A. 基本的な水慣れができれば大丈夫です。ご不安な方はご相談ください。"], ["Q. 日程は調整できますか？", "A. ご希望の日程に合わせて組みます。LINEでご相談ください。"]],
-    rating: 5.0, reviews: 208, price: 9600, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 9600, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
     fees: [{ name: "教科書・申請代(PADI)", price: 6700, per: "person" }],
     options: MARINE_PHP
   },
@@ -278,7 +279,7 @@ var PLANS = {
     included: ["器材一式レンタル", "講習・海洋実習(計4ダイブ)", "水中写真データ", "ホテル往復送迎", "保険料"],
     excluded: ["教科書・申請代(SSI 4,600 ペソ)", "個人的な飲食代"],
     faq: [["Q. PADIとSSIの違いは？", "A. どちらも世界共通で通用するライセンスです。内容や進め方の違いは、LINEでお気軽にご相談ください。"], ["Q. 日程は調整できますか？", "A. ご希望の日程に合わせて組みます。LINEでご相談ください。"]],
-    rating: 5.0, reviews: 120, price: 9600, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 9600, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
     fees: [{ name: "教科書・申請代(SSI)", price: 4600, per: "person" }],
     options: MARINE_PHP
   },
@@ -294,7 +295,7 @@ var PLANS = {
     included: ["海洋実習5ダイブ", "水中写真データ", "ホテル往復送迎", "保険料"],
     excluded: ["教科書・申請代(PADI 6,700 ペソ)", "器材フルレンタル(1日1,000ペソ)", "個人的な飲食代"],
     faq: [["Q. OWを取ってから間が空いていても受講できますか？", "A. ブランクがある場合はリフレッシュも可能です。ご相談ください。"], COMMON_PICKUP_FAQ],
-    rating: 4.9, reviews: 96, price: 11200, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 11200, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
     fees: [{ name: "教科書・申請代(PADI)", price: 6700, per: "person" }],
     days: 2,
     options: [GEAR].concat(MARINE_PHP)
@@ -311,7 +312,7 @@ var PLANS = {
     included: ["海洋実習5ダイブ", "水中写真データ", "ホテル往復送迎", "保険料"],
     excluded: ["教科書・申請代(SSI 4,600 ペソ)", "器材フルレンタル(1日1,000ペソ)", "個人的な飲食代"],
     faq: [["Q. 他団体のOWでも受講できますか？", "A. 多くの場合受講できます。認定証を確認させてください。"], COMMON_PICKUP_FAQ],
-    rating: 4.9, reviews: 64, price: 11200, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 11200, regular: 16000, childPrice: null, unit: "名", peopleLabel: "人数",
     fees: [{ name: "教科書・申請代(SSI)", price: 4600, per: "person" }],
     days: 2,
     options: [GEAR].concat(MARINE_PHP)
@@ -328,7 +329,7 @@ var PLANS = {
     included: ["パラセーリング1回", "ライフジャケット", "スタッフ同行", "保険料"],
     excluded: ["ホテル送迎", "個人的な飲食代"],
     faq: [["Q. 泳げなくても大丈夫ですか？", "A. ライフジャケットを着用するので大丈夫です。"], ["Q. 悪天候の場合は？", "A. 安全のため中止または日程変更となる場合があります。"]],
-    rating: 4.7, reviews: 150, price: 3600, regular: 4500, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 3600, regular: 4500, childPrice: null, unit: "名", peopleLabel: "人数",
     options: marineExcept(["para"])
   },
 
@@ -343,7 +344,7 @@ var PLANS = {
     included: ["ジェットスキー1台(1回)", "ライフジャケット", "スタッフ同行", "保険料"],
     excluded: ["ホテル送迎", "個人的な飲食代"],
     faq: [["Q. 1台に何人乗れますか？", "A. 機種によって異なります。詳細はお問い合わせください。"], ["Q. 悪天候の場合は？", "A. 安全のため中止または日程変更となる場合があります。"]],
-    rating: 4.7, reviews: 98, price: 3600, regular: 4500, childPrice: null, unit: "台", peopleLabel: "台数",
+    rating: 0, reviews: 0, price: 3600, regular: 4500, childPrice: null, unit: "台", peopleLabel: "台数",
     courseLabel: "時間",
     courses: [
       { id: "m30", name: "30分", price: 3600, regular: 4500 },
@@ -363,7 +364,7 @@ var PLANS = {
     included: ["バナナボート1艇(15分)", "ライフジャケット", "スタッフ同行", "保険料"],
     excluded: ["ホテル送迎", "個人的な飲食代"],
     faq: [["Q. 小さな子供も乗れますか？", "A. 年齢・体格によります。お問い合わせください。"], ["Q. 悪天候の場合は？", "A. 安全のため中止または日程変更となる場合があります。"]],
-    rating: 4.7, reviews: 50, price: 3600, regular: 4500, childPrice: null, unit: "艇", peopleLabel: "艇数",
+    rating: 0, reviews: 0, price: 3600, regular: 4500, childPrice: null, unit: "艇", peopleLabel: "艇数",
     options: marineExcept(["banana"], true)
   },
 
@@ -393,7 +394,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "体験ダイビング2本", "水中写真データ", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代"],
     faq: [["Q. 泳げなくても参加できますか？", "A. はい、大丈夫です。浅いところから丁寧に慣らします。"], ["Q. 写真はもらえますか？", "A. 水中写真データを無料でお渡しします。"]],
-    rating: 4.8, reviews: 441, price: 3000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 3000, childPrice: null, unit: "名", peopleLabel: "人数",
     options: [TRIAL_EXTRA].concat(MARINE_PHP)
   },
 
@@ -439,7 +440,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "体験ダイビング1本", "島めぐり", "BBQランチ", "フリードリンク", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "お酒(オプション)"],
     faq: [["Q. 泳げなくても参加できますか？", "A. はい、大丈夫です。インストラクターがサポートし、セブの海を堪能することが出来ます。"], ["Q. お酒は飲めますか？", "A. オプションで飲み放題に変更できます。体験ダイビングをお申し込みの方は体験ダイビング終了後にお酒をお飲み頂けます。"]],
-    rating: 4.8, reviews: 180, price: 6500, regular: 7000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 6500, regular: 7000, childPrice: null, unit: "名", peopleLabel: "人数",
     options: [ALCOHOL].concat(ISLAND_MARINE)
   },
 
@@ -454,7 +455,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "器材一式レンタル", "体験ダイビング1本", "3島めぐり", "BBQランチ", "フリードリンク", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "お酒(オプション)"],
     faq: [["Q. 泳げなくても参加できますか？", "A. はい、大丈夫です。インストラクターがサポートし、セブの海を堪能することが出来ます。"], ["Q. お酒は飲めますか？", "A. オプションで飲み放題に変更できます。体験ダイビングをお申し込みの方は体験ダイビング終了後にお酒をお飲み頂けます。"]],
-    rating: 4.9, reviews: 220, price: 7500, regular: 8000, childPrice: null, unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 7500, regular: 8000, childPrice: null, unit: "名", peopleLabel: "人数",
     options: [ALCOHOL].concat(ISLAND_MARINE)
   },
 
@@ -471,7 +472,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "クルージング", "船上ランチ", "フリードリンク(お菓子付き)", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "お酒(オプションで飲み放題)", "マリンスポーツ(オプション)"],
     faq: [["Q. 泳げなくても参加できますか？", "A. はい、大丈夫です。船上でのんびり過ごすプランなので、泳げなくても楽しめます。"], CRUISE_MARINE_FAQ, COMMON_PICKUP_FAQ],
-    rating: 4.8, reviews: 96, price: 5500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 5500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
     options: MARINE_OPTIONS
   },
 
@@ -486,7 +487,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "クルージング", "スノーケリング器材レンタル", "船上ランチ", "フリードリンク(お菓子付き)", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "お酒(オプションで飲み放題)", "マリンスポーツ(オプション)"],
     faq: [["Q. スノーケリング未経験でも参加できますか？", "A. はい、大丈夫です。日本人インストラクターが丁寧にレクチャーします。"], CRUISE_MARINE_FAQ, COMMON_PICKUP_FAQ],
-    rating: 4.8, reviews: 118, price: 6500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 6500, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
     options: MARINE_OPTIONS
   },
 
@@ -501,7 +502,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "クルージング", "スキンダイビング器材レンタル", "船上ランチ", "フリードリンク(お菓子付き)", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "お酒(オプションで飲み放題)", "マリンスポーツ(オプション)"],
     faq: [["Q. 泳ぎが苦手でも参加できますか？", "A. 基本的な水慣れが必要です。ご不安な場合は事前にご相談ください。"], CRUISE_MARINE_FAQ, COMMON_PICKUP_FAQ],
-    rating: 4.8, reviews: 52, price: 8000, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 8000, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
     options: MARINE_OPTIONS
   },
 
@@ -516,7 +517,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "クルージング", "器材一式レンタル", "体験ダイビング1本", "船上ランチ", "フリードリンク(お菓子付き)", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "お酒(オプションで飲み放題)", "マリンスポーツ(オプション)"],
     faq: [["Q. 泳げなくても参加できますか？", "A. はい、大丈夫です。インストラクターがサポートし、セブの海を堪能することが出来ます。"], CRUISE_MARINE_FAQ, COMMON_PICKUP_FAQ],
-    rating: 4.9, reviews: 74, price: 11200, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 11200, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
     options: MARINE_OPTIONS
   },
 
@@ -532,7 +533,7 @@ var PLANS = {
     included: ["ホテル往復送迎", "クルージング", "器材一式レンタル", "ファンダイビング1本", "船上ランチ", "フリードリンク(お菓子付き)", "日本人インストラクター同行", "保険料"],
     excluded: ["個人的な飲食代", "お酒(オプションで飲み放題)", "マリンスポーツ(オプション)"],
     faq: [["Q. ブランクがあっても潜れますか？", "A. 久しぶりの方は、インストラクターが安全に配慮してご案内します。ご不安な点は事前にご相談ください。"], CRUISE_MARINE_FAQ, COMMON_PICKUP_FAQ],
-    rating: 4.9, reviews: 41, price: 11000, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
+    rating: 0, reviews: 0, price: 11000, childPrice: null, cur: "JPY", unit: "名", peopleLabel: "人数",
     options: MARINE_OPTIONS
   }
 
