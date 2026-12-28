@@ -136,8 +136,8 @@
   footer{background:var(--navy);color:#c9d9e6;padding:32px 0;margin-top:60px;text-align:center;font-size:13px;}
   footer a{color:#aec3d4;}
 </style>
-<link rel="stylesheet" href="theme.css?v=1228b">
-<link rel="stylesheet" href="polish-pages.css?v=1228b">
+<link rel="stylesheet" href="theme.css?v=1228c">
+<link rel="stylesheet" href="polish-pages.css?v=1228c">
 </head>
 <body>
 
@@ -218,7 +218,7 @@
   </div>
 </footer>
 
-<script src="plans.js?v=1228b"></script>
+<script src="plans.js?v=1228c"></script>
 <script>
   var params = new URLSearchParams(window.location.search);
   var tourNames = {
@@ -244,6 +244,7 @@
     }).filter(Boolean);
     var course = planCourse(plan, ctx.course);
     var txt = peopleWord(plan) + ctx.adult + plan.unit;
+    if (ctx.time) txt += " / 集合時間 " + ctx.time;
     if (course) txt += " / " + plan.courseLabel + ":" + course.name;
     (plan.fees || []).forEach(function (f) { txt += " / " + f.name + "込み"; });
     if (optNames.length) txt += " / オプション:" + optNames.join("、");
@@ -258,7 +259,7 @@
     document.getElementById("tourName").textContent = plan.title;
     var adult = params.get("adult");
     if (adult) {
-      ctx = { adult: +adult, course: params.get("course") || "", optIds: (params.get("opts") || "").split(",").filter(Boolean) };
+      ctx = { time: (plan.starts || []).indexOf(params.get("time")) !== -1 ? params.get("time") : "", adult: +adult, course: params.get("course") || "", optIds: (params.get("opts") || "").split(",").filter(Boolean) };
       renderSummary(null);
     }
   } else if (tour && tourNames[tour]) {
@@ -493,6 +494,6 @@
   });
 </script>
 
-<script src="jpwrap.js?v=1228b"></script>
+<script src="jpwrap.js?v=1228c"></script>
 </body>
 </html>

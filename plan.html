@@ -113,8 +113,8 @@
     .detail-hero h1{font-size:22px;}
   }
 </style>
-<link rel="stylesheet" href="theme.css?v=1228b">
-<link rel="stylesheet" href="polish-pages.css?v=1228b">
+<link rel="stylesheet" href="theme.css?v=1228c">
+<link rel="stylesheet" href="polish-pages.css?v=1228c">
 </head>
 <body>
 
@@ -141,8 +141,8 @@
   </div>
 </footer>
 
-<script src="plans.js?v=1228b"></script>
-<script src="slider.js?v=1228b"></script>
+<script src="plans.js?v=1228c"></script>
+<script src="slider.js?v=1228c"></script>
 <script>
 (function(){
   var id = new URLSearchParams(location.search).get("id");
@@ -178,7 +178,7 @@
   html += '<div class="layout"><div>';
   html += '<div class="card"><h2>ツアー概要</h2><p>' + p.overview + '</p><div class="tags-inline">' + p.tags.map(function(t){ return '<div class="tag-pill">' + t + '</div>'; }).join("") + '</div></div>';
   html += '<div class="card"><h2>こんな方におすすめ</h2><p>' + p.recommend.map(function(r){ return "・" + r; }).join("<br>") + '</p></div>';
-  if (p.timeline.length) html += '<div class="card"><h2>タイムスケジュール</h2><div class="timeline">' + p.timeline.map(function(t){ return '<div class="tl-item"><div class="tl-time">' + t[0] + '</div><div class="tl-text">' + t[1] + '</div></div>'; }).join("") + '</div></div>';
+  if (p.timeline.length) html += '<div class="card"><h2>タイムスケジュール</h2>' + (p.timelineNote ? '<p style="font-size:13px;color:var(--muted);margin-bottom:10px">' + p.timelineNote + '</p>' : "") + '<div class="timeline">' + p.timeline.map(function(t){ return '<div class="tl-item"><div class="tl-time">' + t[0] + '</div><div class="tl-text">' + t[1] + '</div></div>'; }).join("") + '</div></div>';
   html += '<div class="card"><h2>含まれるもの・含まれないもの</h2><div class="incl-grid"><div class="incl-col yes"><h3>✓ 含まれるもの</h3>' + list(p.included) + '</div><div class="incl-col no"><h3>✕ 含まれないもの</h3>' + list(p.excluded) + '</div></div></div>';
   html += '<div class="card"><h2>よくある質問</h2>' + p.faq.map(function(f){ return '<div class="faq-item"><div class="faq-q">' + f[0] + '</div><div class="faq-a">' + f[1] + '</div></div>'; }).join("") + '</div>';
   html += '</div>';
@@ -200,13 +200,15 @@
     }).join("") + '</div>';
   }
   html += '<div class="row"><div>' + peopleWord(p) + '<small id="unitPrice"></small></div><select id="adult">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '"' + (p.tiers && n === 2 ? " selected" : "") + '>' + n + p.unit + '</option>'; }).join("") + '</select></div>';
+  if (p.kidsNote) html += '<a href="https://line.me/R/ti/p/@513pefsy" target="_blank" rel="noopener" style="display:block;margin:0 0 10px;padding:8px 12px;background:var(--sand);border-radius:10px;font-size:12.5px;color:var(--ink)">' + p.kidsNote + '</a>';
+  if (p.starts) html += '<div class="row"><div>集合時間<small>体験は約30分後から</small></div><select id="start">' + p.starts.map(function(t){ return '<option' + (t === "10:00" ? " selected" : "") + '>' + t + '</option>'; }).join("") + '</select></div>';
   (p.fees || []).forEach(function(f){
     html += '<div class="row"><div>' + f.name + '<small>別途必要・' + per(f) + '</small></div><div>' + yen(f.price) + '</div></div>';
   });
   if (opts.length) {
     html += '<div class="opt-title">オプションを追加</div>';
     html += opts.map(function(o){
-      return '<label class="opt"><input type="checkbox" class="optchk" value="' + o.id + '"' + (o.checked ? " checked" : "") + '><span class="oname">' + o.name + '<small>' + per(o) + (o.single ? "・追加するのが1名だけの場合は+" + yen(o.single) : "") + '</small></span><span class="oprice">' + (o.price == null ? "要問合せ" : was(o) + "+" + yen(o.price)) + '</span></label><div class="optqty" hidden><span>人数</span><select class="optq" data-id="' + o.id + '" aria-label="' + o.name + 'の人数"></select></div>';
+      return '<label class="opt"><input type="checkbox" class="optchk" value="' + o.id + '"' + (o.checked ? " checked" : "") + '><span class="oname">' + o.name + '<small>' + per(o) + (o.age ? "・" + o.age : "") + (o.single ? "・追加するのが1名だけの場合は+" + yen(o.single) : "") + '</small></span><span class="oprice">' + (o.price == null ? "要問合せ" : was(o) + "+" + yen(o.price)) + '</span></label><div class="optqty" hidden><span>人数</span><select class="optq" data-id="' + o.id + '" aria-label="' + o.name + 'の人数"></select></div>';
     }).join("");
   }
   html += '<div class="total"><div class="lines" id="lines"></div><div class="sum"><span>合計(税込・目安)</span><b id="sum"></b></div></div>';
@@ -257,7 +259,7 @@
     }
     document.getElementById("lines").innerHTML = q.lines.map(function(l){ return "<div><span>" + l[0] + "</span><span>" + (l[1] == null ? "要問合せ" : yen(l[1])) + "</span></div>"; }).join("");
     document.getElementById("sum").textContent = yen(q.total);
-    document.getElementById("book").href = "apply.html?tour=" + encodeURIComponent(id) + "&adult=" + n + (c ? "&course=" + c.id : "") + "&opts=" + chosen.join(",");
+    document.getElementById("book").href = "apply.html?tour=" + encodeURIComponent(id) + "&adult=" + n + (p.starts ? "&time=" + encodeURIComponent(document.getElementById("start").value) : "") + (c ? "&course=" + c.id : "") + "&opts=" + chosen.join(",");
   }
   app.addEventListener("change", function(e){
     if (e.target.className === "optq") e.target.setAttribute("data-set", "1");
@@ -267,6 +269,6 @@
 })();
 </script>
 
-<script src="jpwrap.js?v=1228b"></script>
+<script src="jpwrap.js?v=1228c"></script>
 </body>
 </html>
