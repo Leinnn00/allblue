@@ -197,7 +197,7 @@ var PLANS = {
   "island-olango": {
     genre: "アイランドホッピング", genreUrl: "tours/island-packs.html",
     title: "オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング",
-    titleBr: "オランゴ島<wbr>カリビアン<wbr>リゾート<wbr>ツアー + <wbr>イワシ<wbr>トルネード<wbr>スノーケリング", badge: "NEW", img: "photos/caribbean/beach_parasol.jpg",
+    titleBr: "オランゴ島<wbr>カリビアン<wbr>リゾート<wbr>ツアー + <wbr>イワシトルネード<wbr>スノーケリング", badge: "NEW", img: "photos/caribbean/beach_parasol.jpg",
     imgs: ["photos/caribbean/beach_parasol.jpg", "photos/caribbean/sardine_tornado.jpg", "photos/caribbean/garden.jpg", "photos/caribbean/sardine_school.jpg", "photos/caribbean/blue_stairs.jpg"],
     gallery: [
       { src: "photos/caribbean/beach_parasol.jpg", alt: "パラソルとソファが並ぶビーチ" },

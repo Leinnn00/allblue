@@ -81,6 +81,8 @@
   .row .unitp{font-weight:700;color:var(--coral-dark);}
   .row small{display:block;color:var(--muted);font-size:11.5px;}
   select{font-family:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;}
+  .detail-hero h1.long{word-break:keep-all;}
+  @media (min-width:901px){.detail-hero h1.long{font-size:32px;}}
   .opt-title{font-size:13px;font-weight:700;color:var(--navy);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
   .opt{display:flex;align-items:flex-start;gap:8px;padding:8px 0;font-size:13.5px;cursor:pointer;}
   .opt input{margin-top:5px;accent-color:var(--coral);}
@@ -111,8 +113,8 @@
     .detail-hero h1{font-size:22px;}
   }
 </style>
-<link rel="stylesheet" href="theme.css?v=1228a">
-<link rel="stylesheet" href="polish-pages.css?v=1228a">
+<link rel="stylesheet" href="theme.css?v=1228b">
+<link rel="stylesheet" href="polish-pages.css?v=1228b">
 </head>
 <body>
 
@@ -139,8 +141,8 @@
   </div>
 </footer>
 
-<script src="plans.js?v=1228a"></script>
-<script src="slider.js?v=1228a"></script>
+<script src="plans.js?v=1228b"></script>
+<script src="slider.js?v=1228b"></script>
 <script>
 (function(){
   var id = new URLSearchParams(location.search).get("id");
@@ -168,7 +170,7 @@
     var inSlide = function(g){ return (p.imgs || [p.img]).indexOf(g.src) !== -1; };
     peek = p.gallery.filter(function(g){ return !inSlide(g); }).concat(p.gallery.slice(1).filter(inSlide)).slice(0, 3);
   }
-  html += '<div class="hero-wrap' + (peek.length ? " has-peek" : "") + '"><div class="detail-hero">' + (p.imgs || [p.img]).map(function(u){ return '<img class="slide" src="' + u + '" alt="' + p.title + '">'; }).join("") + '<div class="detail-hero-content">' + (p.badge ? '<div class="badge-row"><div class="badge">' + p.badge + '</div></div>' : '') + '<h1' + (p.titleBr ? ' style="word-break:keep-all"' : '') + '>' + (p.titleBr || p.title) + '</h1></div></div>';
+  html += '<div class="hero-wrap' + (peek.length ? " has-peek" : "") + '"><div class="detail-hero">' + (p.imgs || [p.img]).map(function(u){ return '<img class="slide" src="' + u + '" alt="' + p.title + '">'; }).join("") + '<div class="detail-hero-content">' + (p.badge ? '<div class="badge-row"><div class="badge">' + p.badge + '</div></div>' : '') + '<h1' + (p.titleBr ? ' class="long"' : '') + '>' + (p.titleBr || p.title) + '</h1></div></div>';
   html += (peek.length ? '<div class="peek">' + peek.map(function(g){ return '<button type="button" data-i="' + p.gallery.indexOf(g) + '" aria-label="写真を拡大：' + g.alt + '"><img src="' + g.src + '" alt=""><span class="more">他の写真を見る<small>全' + p.gallery.length + '枚</small></span></button>'; }).join("") + '</div>' : "") + '</div>';
   if (p.gallery) html += '<dialog class="viewer" aria-label="写真"><img alt=""><button type="button" class="v-prev" aria-label="前の写真">‹</button><button type="button" class="v-next" aria-label="次の写真">›</button><button type="button" class="v-close" aria-label="閉じる">×</button><div class="v-count"></div></dialog>';
   html += '<div class="quickfacts">' + p.facts.map(function(f){ return '<div class="qf"><div class="label">' + f[0] + '</div><div class="value">' + f[1] + '</div></div>'; }).join("") + '</div>';
@@ -265,6 +267,6 @@
 })();
 </script>
 
-<script src="jpwrap.js?v=1228a"></script>
+<script src="jpwrap.js?v=1228b"></script>
 </body>
 </html>
