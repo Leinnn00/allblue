@@ -136,8 +136,8 @@
   footer{background:var(--navy);color:#c9d9e6;padding:32px 0;margin-top:60px;text-align:center;font-size:13px;}
   footer a{color:#aec3d4;}
 </style>
-<link rel="stylesheet" href="theme.css?v=1227a">
-<link rel="stylesheet" href="polish-pages.css?v=1227a">
+<link rel="stylesheet" href="theme.css?v=1228a">
+<link rel="stylesheet" href="polish-pages.css?v=1228a">
 </head>
 <body>
 
@@ -218,7 +218,7 @@
   </div>
 </footer>
 
-<script src="plans.js?v=1227a"></script>
+<script src="plans.js?v=1228a"></script>
 <script>
   var params = new URLSearchParams(window.location.search);
   var tourNames = {
@@ -238,10 +238,10 @@
 
   function renderSummary(key) {
     if (!plan || !ctx) return;
-    var optNames = ctx.optIds.map(function (oid) {
-      var o = (plan.options || []).filter(function (x) { return x.id === oid; })[0];
-      return o ? o.name + (o.price == null ? "(料金は要問合せ)" : "") : oid;
-    });
+    var optNames = (plan.options || []).map(function (o) {
+      var q = optCount(plan, ctx.optIds, o, ctx.adult);
+      return q ? o.name + " " + optCountText(o, q) + (o.price == null ? "(料金は要問合せ)" : "") + (o.single && q === 1 ? "(シングルチャージ込み)" : "") : "";
+    }).filter(Boolean);
     var course = planCourse(plan, ctx.course);
     var txt = peopleWord(plan) + ctx.adult + plan.unit;
     if (course) txt += " / " + plan.courseLabel + ":" + course.name;
@@ -493,6 +493,6 @@
   });
 </script>
 
-<script src="jpwrap.js?v=1227a"></script>
+<script src="jpwrap.js?v=1228a"></script>
 </body>
 </html>

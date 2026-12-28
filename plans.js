@@ -5,13 +5,15 @@
    cur: "JPY" のプラン(クルージング)は、まだ円の仮料金
    courses: 本数・日数・時間などの選択肢 [{ id, name, price, regular, days, group, label, sub }]
      group/label/sub は選択ボタンの見出し・大きい文字・小さい文字(無ければ name を表示)
+   titleBr: 詳細ページの見出しで改行してよい位置に <wbr> を入れた題名(無ければ title)
    rating / reviews: 口コミの星と件数。reviews が 0 なら表示しない(本物の数字が用意できたら入れる)
    tiers: 1組の人数別の1名あたり料金 [{ min: 何名から, price }]
    imgs: 上部のスライド写真 / gallery: スライド横にチラ見せし、押すと拡大する写真(無ければスライドだけ) [{ src, alt }]
    fees: 必ずかかる別途料金 [{ name, price, per }]
-   options の per: "person"=人数分 / "group"=1つ分 / "personDay"=人数×日数 / "boat8"=8名ごとに1艇
+   options の per: "person"=人数分 / "personDay"=人数×日数 / "seat"=定員(cap)ごとに1台・1艇(unit)
+     人数はオプションごとにお客様が選ぶ。最初は全員分(台・艇で数えるプランでは1名)
      price: null は「料金はお問い合わせ」(合計に入れない) / checked: true は最初から選択
-     single: 1名で申し込んだときだけ足すシングルチャージ
+     single: そのオプションを使うのが1名だけのとき足すシングルチャージ(複数名の申し込みでも、使うのが1名なら足す)
    ===================================================== */
 
 
@@ -20,14 +22,14 @@ var COMMON_PICKUP_FAQ = ["Q. ホテルへの送迎はありますか？", "A. �
 /* マリンスポーツのオプション(単品の販売価格) */
 var MARINE_PHP = [
   { id: "para", name: "パラセーリング", price: 3600, per: "person" },
-  { id: "banana", name: "バナナボート(15分・1艇8名まで)", price: 3600, per: "boat8" },
-  { id: "jet", name: "ジェットスキー(30分・1台)", price: 3600, per: "group" },
-  { id: "jet60", name: "ジェットスキー(1時間・1台)", price: 7200, per: "group" },
+  { id: "banana", name: "バナナボート(15分)", price: 3600, per: "seat", cap: 8, unit: "艇" },
+  { id: "jet", name: "ジェットスキー(30分)", price: 3600, per: "seat", cap: 2, unit: "台" },
+  { id: "jet60", name: "ジェットスキー(1時間)", price: 7200, per: "seat", cap: 2, unit: "台" },
   { id: "wake", name: "ウェイクボード(20分)", price: 5000, per: "person" }
 ];
 /* アイランドホッピングと一緒に申し込むと、マリンスポーツは販売価格からさらに10%off */
 var ISLAND_MARINE = MARINE_PHP.map(function (o) {
-  return { id: o.id, name: o.name, price: Math.round(o.price * 0.9), regular: o.price, per: o.per };
+  return { id: o.id, name: o.name, price: Math.round(o.price * 0.9), regular: o.price, per: o.per, cap: o.cap, unit: o.unit };
 });
 var ALCOHOL = { id: "alcohol", name: "お酒の飲み放題", price: 500, per: "person" };
 var ISLAND_OPTIONS = [
@@ -43,12 +45,9 @@ var TRIAL_EXTRA = { id: "extradive", name: "体験ダイビング 追加1dive", 
 var NITROX = { id: "nitrox", name: "ナイトロックス(エンリッチドエア)", price: null, per: "person" };
 var SEA_FEE = [{ name: "入海料・出港税", price: 400, per: "personDay" }];
 var NIGHT_FAQ = ["Q. 早朝ダイビングやナイトダイビングはできますか？", "A. お問い合わせください。LINEでご案内します。"];
-/* マリンスポーツのうち、exclude を除いたもの。台・艇で数えるプランでは1つ分ずつ足す */
-function marineExcept(exclude, perUnit) {
-  return MARINE_PHP.filter(function (o) { return exclude.indexOf(o.id) === -1; }).map(function (o) {
-    if (!perUnit) return o;
-    return { id: o.id, name: o.name + (o.per === "person" ? " 1名分" : ""), price: o.price, per: "group" };
-  });
+/* マリンスポーツのうち、exclude を除いたもの */
+function marineExcept(exclude) {
+  return MARINE_PHP.filter(function (o) { return exclude.indexOf(o.id) === -1; });
 }
 
 /* クルージング用(円の仮料金のまま) */
@@ -56,7 +55,7 @@ var MARINE_OPTIONS = [
   { id: "alcohol", name: "お酒の飲み放題", price: 1300, per: "person" },
   { id: "para", name: "パラセーリング", price: 4000, per: "person" },
   { id: "banana", name: "バナナボート", price: 2500, per: "person" },
-  { id: "jet", name: "ジェットスキー", price: 4500, per: "group" }
+  { id: "jet", name: "ジェットスキー", price: 4500, per: "seat", cap: 2, unit: "台" }
 ];
 var CRUISE_MARINE_FAQ = ["Q. マリンスポーツも追加できますか？", "A. はい。パラセーリング・バナナボート・ジェットスキーをオプションで追加いただけます。"];
 var CRUISE_TIMELINE_BASE = [["08:30", "ホテルお迎え"], ["09:00", "出港"], ["10:00", "クルージング"], ["12:00", "船上ランチ"], ["14:00", "帰港に向けて出発"], ["15:00", "帰港・ホテルへ送迎"]];
@@ -64,9 +63,14 @@ function CRUISE_TIMELINE_WATER(act) {
   return [["08:30", "ホテルお迎え"], ["09:00", "出港"], ["10:00", "クルージング"], ["10:40", act], ["12:00", "船上ランチ"], ["14:00", "帰港に向けて出発"], ["15:00", "帰港・ホテルへ送迎"]];
 }
 
-/* ジンベエザメ：1組の人数で1名あたりの料金が変わる(4プラン共通)。各プランの price は一番安い料金 */
+/* ジンベエザメ：1組の人数で1名あたりの料金が変わる。各プランの price は一番安い料金(4名以上) */
 var JINBE_TIERS = [{ min: 1, price: 15000 }, { min: 2, price: 8000 }, { min: 3, price: 6500 }, { min: 4, price: 5500 }];
+/* スミロン島 + ツマログの滝 */
+var JINBE_SUMILON_TIERS = [{ min: 1, price: 16500 }, { min: 2, price: 9500 }, { min: 3, price: 8000 }, { min: 4, price: 7000 }];
+/* オスロブ・スミロン島ダイビング(上の料金 + ダイビング2本分 4,000) */
+var JINBE_DIVE_TIERS = [{ min: 1, price: 20500 }, { min: 2, price: 13500 }, { min: 3, price: 12000 }, { min: 4, price: 11000 }];
 var JINBE_OPTIONS = [];
+var JINBE_DIVE_OPTIONS = [{ id: "dive1", name: "ダイビング 1本(認定ライセンス保持者のみ)", price: 2000, per: "person" }];
 var JINBE_FAQ = [
   ["Q. 泳げなくても参加できますか？", "A. 泳ぎが苦手な方でも、ライフジャケットを使用するため問題なくご参加いただけます。"],
   ["Q. スノーケリング未経験でも参加できますか？", "A. はい、大丈夫です。日本人インストラクターが丁寧にレクチャーします。"],
@@ -74,21 +78,6 @@ var JINBE_FAQ = [
 ];
 
 var PLANS = {
-
-  "jinbe-tumalog-sumilon": {
-    genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
-    title: "ジンベエザメ + ツマログの滝 + スミロン島ツアー", badge: "一番人気", img: "photos/jinbe_2.jpeg",
-    facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
-    overview: "ジンベエザメとのスノーケリング、ツマログの滝、白い砂浜のスミロン島を1日で巡る欲張りプラン。感動・絶景・のんびりビーチ時間まで、セブ南部の魅力をぎゅっと詰め込んだ一番人気のコースです。",
-    tags: ["遭遇率99%", "ツマログの滝", "スミロン島", "ホテル無料送迎"],
-    recommend: ["せっかくなら全部楽しみたい方", "友人や家族、カップルでの特別な1日にしたい方", "SNS映えする写真をたくさん残したい方"],
-    timeline: [["02:00", "ホテルお迎え"], ["05:30", "オスロブ到着・準備"], ["06:30", "ジンベエザメと一緒にスノーケリング"], ["07:30", "スミロン島へ移動"], ["09:30", "ツマログの滝"], ["13:00", "昼食"], ["16:00", "ホテルへ到着・解散"]],
-    included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
-    excluded: ["個人的な飲食代", "ホテル以外への送迎"],
-    faq: JINBE_FAQ,
-    rating: 0, reviews: 0, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
-    options: JINBE_OPTIONS
-  },
 
   "jinbe-tumalog": {
     genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
@@ -102,9 +91,46 @@ var PLANS = {
     excluded: ["個人的な飲食代", "ホテル以外への送迎"],
     faq: JINBE_FAQ,
     rating: 0, reviews: 0, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
+    options: JINBE_DIVE_OPTIONS
+  },
+
+  "jinbe-tumalog-sumilon": {
+    genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
+    title: "ジンベエザメ + ツマログの滝 + スミロン島ツアー", badge: "一番人気", img: "photos/jinbe_2.jpeg",
+    facts: [["所要時間", "1日"], ["集合場所", "お泊りのホテル"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
+    overview: "ジンベエザメとのスノーケリング、ツマログの滝、白い砂浜のスミロン島を1日で巡る欲張りプラン。感動・絶景・のんびりビーチ時間まで、セブ南部の魅力をぎゅっと詰め込んだ一番人気のコースです。",
+    tags: ["遭遇率99%", "ツマログの滝", "スミロン島", "ホテル無料送迎"],
+    recommend: ["せっかくなら全部楽しみたい方", "友人や家族、カップルでの特別な1日にしたい方", "SNS映えする写真をたくさん残したい方"],
+    timeline: [["02:00", "ホテルお迎え"], ["05:30", "オスロブ到着・準備"], ["06:30", "ジンベエザメと一緒にスノーケリング"], ["07:30", "スミロン島へ移動"], ["09:30", "ツマログの滝"], ["13:00", "昼食"], ["16:00", "ホテルへ到着・解散"]],
+    included: ["ホテル往復送迎", "器材一式レンタル", "日本人インストラクター同行", "水中写真データ", "昼食", "入場料・保険料"],
+    excluded: ["個人的な飲食代", "ホテル以外への送迎"],
+    faq: JINBE_FAQ,
+    rating: 0, reviews: 0, price: 7000, tiers: JINBE_SUMILON_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
+    options: JINBE_DIVE_OPTIONS
+  },
+
+  /* 時刻・含まれるものは未確定。timeline が空の間は、日程を表示しない */
+  "jinbe-dive": {
+    genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
+    title: "ジンベエザメ + スミロン島ダイビングツアー", badge: "NEW", img: "photos/jinbe_2.jpeg",
+    notice: "このツアーは認定ライセンス(Cカード)をお持ちの方限定です。ライセンスをお持ちでない方は、スノーケリングのジンベエザメツアーをご利用ください。",
+    facts: [["所要時間", "1日(2ダイブ)"], ["集合場所", "お泊りのホテル"], ["参加条件", "認定ライセンス保持者"], ["催行人数", "1名〜"]],
+    overview: "ジンベエザメで有名なオスロブと、白い砂浜のスミロン島でダイビングを楽しむ1日ツアー。日本人インストラクターが同行します。",
+    tags: ["オスロブ", "スミロン島", "ダイビング2本", "日本人インストラクター同行"],
+    recommend: ["ジンベエザメの海で潜ってみたい方", "セブ南部の海を1日で楽しみたい方", "いつもと違うポイントで潜りたい方"],
+    timeline: [],
+    included: ["ホテル往復送迎", "ダイビング2本", "日本人インストラクター同行"],
+    excluded: ["個人的な飲食代", "ホテル以外への送迎", "ダイビング器材のレンタル(お問い合わせください)"],
+    faq: [
+      ["Q. どんなライセンスが必要ですか？", "A. 認定ライセンス(Cカード)が必要です。お持ちのランクや経験本数によってご案内が変わる場合がありますので、LINEでご相談ください。"],
+      ["Q. ライセンスを持っていない人も一緒に行けますか？", "A. LINEでご相談ください。スノーケリングのジンベエザメツアーもございます。"]
+    ],
+    rating: 0, reviews: 0, price: 11000, tiers: JINBE_DIVE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
 
+  /* ---- 一旦非表示(2026-12-28)：カワサン滝 / スミロン島のみ。料金は旧料金のまま ----
+     戻すとき：この囲みを外し、tours/jinbe-packs.html のカードと gas/Code.gs の PLAN_LIST のコメントも外す
   "jinbe-kawasan": {
     genre: "ジンベエザメツアー", genreUrl: "tours/jinbe-packs.html",
     title: "ジンベエザメ・カワサン滝ツアー", badge: "", img: "photos/jinbe_2.jpeg",
@@ -136,6 +162,7 @@ var PLANS = {
     rating: 0, reviews: 0, price: 5500, tiers: JINBE_TIERS, childPrice: null, unit: "名", peopleLabel: "人数",
     options: JINBE_OPTIONS
   },
+  ---- ここまで非表示 ---- */
 
   "island-3": {
     genre: "アイランドホッピング", genreUrl: "tours/island-packs.html",
@@ -169,15 +196,18 @@ var PLANS = {
 
   "island-olango": {
     genre: "アイランドホッピング", genreUrl: "tours/island-packs.html",
-    title: "オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング", badge: "NEW", img: "photos/caribbean/beach_parasol.jpg",
-    imgs: ["photos/caribbean/beach_parasol.jpg", "photos/caribbean/garden.jpg", "photos/caribbean/blue_stairs.jpg", "photos/sardine_run.jpg"],
+    title: "オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング",
+    titleBr: "オランゴ島<wbr>カリビアン<wbr>リゾート<wbr>ツアー + <wbr>イワシ<wbr>トルネード<wbr>スノーケリング", badge: "NEW", img: "photos/caribbean/beach_parasol.jpg",
+    imgs: ["photos/caribbean/beach_parasol.jpg", "photos/caribbean/sardine_tornado.jpg", "photos/caribbean/garden.jpg", "photos/caribbean/sardine_school.jpg", "photos/caribbean/blue_stairs.jpg"],
     gallery: [
       { src: "photos/caribbean/beach_parasol.jpg", alt: "パラソルとソファが並ぶビーチ" },
+      { src: "photos/caribbean/sardine_tornado.jpg", alt: "太陽の光の中で渦を巻くイワシの大群" },
       { src: "photos/caribbean/garden.jpg", alt: "芝生の広場とかやぶき屋根の建物" },
       { src: "photos/caribbean/swing.jpg", alt: "海に面したブランコ" },
+      { src: "photos/caribbean/sardine_reef.jpg", alt: "サンゴのそばを泳ぐイワシの大群" },
       { src: "photos/caribbean/blue_stairs.jpg", alt: "空へ続く青い階段" },
       { src: "photos/caribbean/palm.jpg", alt: "ヤシの木と青空" },
-      { src: "photos/sardine_run.jpg", alt: "イワシの群れ" }
+      { src: "photos/caribbean/sardine_school.jpg", alt: "海を埋めつくすイワシの群れ" }
     ],
     facts: [["所要時間", "約6時間(仮)"], ["集合場所", "お泊りのホテル"], ["対象年齢", "制限なし"], ["催行人数", "1名〜"]],
     overview: "オランゴ島のカリビアンリゾートでのんびり過ごし、イワシの大群が渦を巻く「イワシトルネード」をスノーケリングで見に行くツアー。日本人インストラクターが同行します。※スケジュールなどの内容は仮のものです。",
@@ -254,7 +284,7 @@ var PLANS = {
 
   "ow-padi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "PADI オープンウォーターライセンス講習", badge: "留学生割引あり", img: "photos/diving_beach_entry.jpg",
+    title: "PADI オープンウォーターライセンス講習", badge: "40%OFF", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "世界共通の潜水ライセンス「PADI オープンウォーターダイバー」を、セブ島で取得する講習です。全員日本人インストラクターが日本語で丁寧に指導。学科はe-learningで行うため、講習の前にe-learningを終わらせてからお越しください。",
     tags: ["世界共通ライセンス", "日本人インストラクター", "e-learning対応", "器材レンタル込み"],
@@ -270,7 +300,7 @@ var PLANS = {
 
   "ow-ssi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "SSI オープンウォーターライセンス講習", badge: "留学生割引あり", img: "photos/diving_beach_entry.jpg",
+    title: "SSI オープンウォーターライセンス講習", badge: "40%OFF", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["対象年齢", "10歳〜"], ["催行人数", "1名〜"]],
     overview: "世界共通の潜水ライセンス「SSI オープンウォーターダイバー」を、セブ島で取得する講習です。SSI公式トレーニングセンターのオールブルーで、日本人インストラクターが日本語で指導。学科はアプリで学べるデジタル教材(e-learning)で行うため、講習の前に終わらせてからお越しください。",
     tags: ["世界共通ライセンス", "日本人インストラクター", "デジタル教材", "器材レンタル込み"],
@@ -286,7 +316,7 @@ var PLANS = {
 
   "aow-padi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "PADI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ", img: "photos/diving_beach_entry.jpg",
+    title: "PADI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ 30%OFF", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["参加条件", "OWライセンス保持者"], ["催行人数", "1名〜"]],
     overview: "オープンウォーターの次のステップ。いろいろなタイプのダイビングを体験しながら、潜れる範囲を広げるアドバンス講習です。日本人インストラクターが丁寧にサポートします。学科はe-learningで行うため、講習の前に終わらせてからお越しください。",
     tags: ["潜れる範囲が広がる", "日本人インストラクター", "多彩なダイビング", "ボート1日 + ビーチ1日"],
@@ -303,7 +333,7 @@ var PLANS = {
 
   "aow-ssi": {
     genre: "スクーバダイビングライセンス講習", genreUrl: "tours/license-packs.html",
-    title: "SSI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ", img: "photos/diving_beach_entry.jpg",
+    title: "SSI アドバンスドオープンウォーターライセンス講習", badge: "ステップアップ 30%OFF", img: "photos/diving_beach_entry.jpg",
     facts: [["所要時間", "最短2日"], ["集合場所", "ショップ/ホテル送迎"], ["参加条件", "OWライセンス保持者"], ["催行人数", "1名〜"]],
     overview: "SSIのアドバンスド講習。いろいろなタイプのダイビングを体験しながら、潜れる範囲を広げます。SSI公式トレーニングセンターのオールブルーで、日本人インストラクターが丁寧にサポートします。学科はデジタル教材(e-learning)で行うため、講習の前に終わらせてからお越しください。",
     tags: ["潜れる範囲が広がる", "日本人インストラクター", "多彩なダイビング", "ボート1日 + ビーチ1日"],
@@ -343,14 +373,14 @@ var PLANS = {
     timeline: [["13:00", "集合・受付"], ["13:15", "レクチャー"], ["13:30", "ジェットスキー体験"], ["14:00", "解散"]],
     included: ["ジェットスキー1台(1回)", "ライフジャケット", "スタッフ同行", "保険料"],
     excluded: ["ホテル送迎", "個人的な飲食代"],
-    faq: [["Q. 1台に何人乗れますか？", "A. 機種によって異なります。詳細はお問い合わせください。"], ["Q. 悪天候の場合は？", "A. 安全のため中止または日程変更となる場合があります。"]],
+    faq: [["Q. 1台に何人乗れますか？", "A. 1台2名までです。"], ["Q. 悪天候の場合は？", "A. 安全のため中止または日程変更となる場合があります。"]],
     rating: 0, reviews: 0, price: 3600, regular: 4500, childPrice: null, unit: "台", peopleLabel: "台数",
     courseLabel: "時間",
     courses: [
       { id: "m30", name: "30分", price: 3600, regular: 4500 },
       { id: "m60", name: "1時間", price: 7200, regular: 9000 }
     ],
-    options: marineExcept(["jet", "jet60"], true)
+    options: marineExcept(["jet", "jet60"])
   },
 
   "banana": {
@@ -365,7 +395,7 @@ var PLANS = {
     excluded: ["ホテル送迎", "個人的な飲食代"],
     faq: [["Q. 小さな子供も乗れますか？", "A. 年齢・体格によります。お問い合わせください。"], ["Q. 悪天候の場合は？", "A. 安全のため中止または日程変更となる場合があります。"]],
     rating: 0, reviews: 0, price: 3600, regular: 4500, childPrice: null, unit: "艇", peopleLabel: "艇数",
-    options: marineExcept(["banana"], true)
+    options: marineExcept(["banana"])
   },
 
   "wake": {
@@ -567,24 +597,34 @@ function planBase(plan, courseId, override, count) {
   if (plan.tiers && count) return plan.tiers.filter(function (t) { return count >= t.min; }).pop().price;
   return plan.price;
 }
+/* オプションの人数。n: 申し込み人数(台・艇で数えるプランでは台数なので、人数は1〜20名から選ぶ) */
+function optMax(plan, n) { return plan.unit === "名" ? n : 20; }
+function optDefault(plan, n) { return plan.unit === "名" ? n : 1; }
+/* optIds の中身は "id:人数"。"id" だけなら最初の人数。選ばれていなければ 0 */
+function optCount(plan, optIds, o, n) {
+  var hit = optIds.filter(function (s) { return s.split(":")[0] === o.id; })[0];
+  if (!hit) return 0;
+  var q = parseInt(hit.split(":")[1], 10) || optDefault(plan, n);
+  return Math.max(1, Math.min(q, optMax(plan, n)));
+}
+function optCountText(o, q) { return q + "名" + (o.per === "seat" ? "(" + Math.ceil(q / o.cap) + o.unit + ")" : ""); }
 /* sel: { count, course, optIds } */
 function planQuote(plan, sel, override) {
   var c = planCourse(plan, sel.course), n = sel.count, days = (c && c.days) || plan.days || 1;
   var base = planBase(plan, sel.course, override, n), lines = [], total = 0;
   function add(label, amt) { lines.push([label, amt]); if (amt != null) total += amt; }
-  function qty(per) { return per === "person" ? n : per === "personDay" ? n * days : per === "boat8" ? Math.ceil(n / 8) : 1; }
   add((c ? c.name : "料金") + " × " + n + plan.unit, base * n);
   (plan.fees || []).forEach(function (f) {
     if (f.per !== "personDay") return add(f.name + " × " + n + "名", f.price * n);
     for (var d = 1; d <= days; d++) add(f.name + (days > 1 ? "(" + d + "日目)" : "") + " × " + n + "名", f.price * n);
   });
   (plan.options || []).forEach(function (o) {
-    if (sel.optIds.indexOf(o.id) === -1) return;
-    if (o.price == null) return add(o.name, null);
-    var q = qty(o.per);
-    var how = o.per === "group" ? "" : o.per === "boat8" ? " × " + q + "艇" : (o.per === "personDay" && days > 1 ? "(" + days + "日分)" : "") + " × " + n + "名";
-    add(o.name + how, o.price * q);
-    if (o.single && n === 1) add("シングルチャージ(1名でのお申し込み)", o.single);
+    var q = optCount(plan, sel.optIds, o, n);
+    if (!q) return;
+    var label = o.name + (o.per === "personDay" && days > 1 ? "(" + days + "日分)" : "") + " × " + optCountText(o, q);
+    if (o.price == null) return add(label, null);
+    add(label, o.price * (o.per === "personDay" ? q * days : o.per === "seat" ? Math.ceil(q / o.cap) : q));
+    if (o.single && q === 1) add("シングルチャージ(追加ダイブが1名のみ)", o.single);
   });
   return { lines: lines, total: total };
 }

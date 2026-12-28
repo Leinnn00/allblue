@@ -97,10 +97,11 @@ function doPost(e) {
  *   add a row by hand: Desired date (e.g. 2026/11/05), Tour (dropdown), Status = Confirmed.
  */
 var PLAN_LIST = [
-  "jinbe-tumalog-sumilon｜ジンベエザメ + ツマログの滝 + スミロン島ツアー",
   "jinbe-tumalog｜ジンベエザメ・ツマログの滝ツアー",
-  "jinbe-kawasan｜ジンベエザメ・カワサン滝ツアー",
-  "jinbe-sumilon｜ジンベエザメ + スミロン島ツアー",
+  "jinbe-tumalog-sumilon｜ジンベエザメ + ツマログの滝 + スミロン島ツアー",
+  // 一旦非表示 "jinbe-kawasan｜ジンベエザメ・カワサン滝ツアー",
+  // 一旦非表示 "jinbe-sumilon｜ジンベエザメ + スミロン島ツアー",
+  "jinbe-dive｜ジンベエザメ + スミロン島ダイビングツアー",
   "island-3｜アイランドホッピング3島めぐり",
   "island-2｜アイランドホッピング2島めぐり",
   "island-olango｜オランゴ島カリビアンリゾートツアー + イワシトルネードスノーケリング",

@@ -87,6 +87,9 @@
   .opt .oname{flex:1;}
   .opt .oname small{display:block;color:var(--muted);font-size:11.5px;}
   .opt .oprice{font-weight:700;color:var(--coral-dark);white-space:nowrap;}
+  .optqty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px 21px;padding:6px 8px 6px 12px;background:var(--sand);border-radius:10px;font-size:13px;}
+  .optqty[hidden]{display:none;}
+  .optqty select{font:inherit;font-size:16px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);}
   .total{margin-top:14px;padding-top:14px;border-top:2px solid var(--navy);}
   .total .lines{font-size:12.5px;color:var(--muted);}
   .total .lines div{display:flex;justify-content:space-between;}
@@ -108,8 +111,8 @@
     .detail-hero h1{font-size:22px;}
   }
 </style>
-<link rel="stylesheet" href="theme.css?v=1227a">
-<link rel="stylesheet" href="polish-pages.css?v=1227a">
+<link rel="stylesheet" href="theme.css?v=1228a">
+<link rel="stylesheet" href="polish-pages.css?v=1228a">
 </head>
 <body>
 
@@ -136,8 +139,8 @@
   </div>
 </footer>
 
-<script src="plans.js?v=1227a"></script>
-<script src="slider.js?v=1227a"></script>
+<script src="plans.js?v=1228a"></script>
+<script src="slider.js?v=1228a"></script>
 <script>
 (function(){
   var id = new URLSearchParams(location.search).get("id");
@@ -151,7 +154,8 @@
 
   function yen(n){ return money(p, n); }
   function was(x){ return x.regular ? '<s style="color:var(--muted);font-weight:400;margin-right:6px">' + yen(x.regular) + '</s>' : ""; }
-  var PER = { person: "1名あたり", personDay: "1名・1日あたり", boat8: "1艇あたり(8名まで)", group: "1つあたり" };
+  var PER = { person: "1名あたり", personDay: "1名・1日あたり" };
+  function per(o){ return PER[o.per] || "1" + o.unit + "あたり(" + o.cap + "名まで)"; }
   function list(arr){ return arr.map(function(x){ return "<div>" + x + "</div>"; }).join(""); }
 
   var html = "";
@@ -164,7 +168,7 @@
     var inSlide = function(g){ return (p.imgs || [p.img]).indexOf(g.src) !== -1; };
     peek = p.gallery.filter(function(g){ return !inSlide(g); }).concat(p.gallery.slice(1).filter(inSlide)).slice(0, 3);
   }
-  html += '<div class="hero-wrap' + (peek.length ? " has-peek" : "") + '"><div class="detail-hero">' + (p.imgs || [p.img]).map(function(u){ return '<img class="slide" src="' + u + '" alt="' + p.title + '">'; }).join("") + '<div class="detail-hero-content">' + (p.badge ? '<div class="badge-row"><div class="badge">' + p.badge + '</div></div>' : '') + '<h1>' + p.title + '</h1></div></div>';
+  html += '<div class="hero-wrap' + (peek.length ? " has-peek" : "") + '"><div class="detail-hero">' + (p.imgs || [p.img]).map(function(u){ return '<img class="slide" src="' + u + '" alt="' + p.title + '">'; }).join("") + '<div class="detail-hero-content">' + (p.badge ? '<div class="badge-row"><div class="badge">' + p.badge + '</div></div>' : '') + '<h1' + (p.titleBr ? ' style="word-break:keep-all"' : '') + '>' + (p.titleBr || p.title) + '</h1></div></div>';
   html += (peek.length ? '<div class="peek">' + peek.map(function(g){ return '<button type="button" data-i="' + p.gallery.indexOf(g) + '" aria-label="写真を拡大：' + g.alt + '"><img src="' + g.src + '" alt=""><span class="more">他の写真を見る<small>全' + p.gallery.length + '枚</small></span></button>'; }).join("") + '</div>' : "") + '</div>';
   if (p.gallery) html += '<dialog class="viewer" aria-label="写真"><img alt=""><button type="button" class="v-prev" aria-label="前の写真">‹</button><button type="button" class="v-next" aria-label="次の写真">›</button><button type="button" class="v-close" aria-label="閉じる">×</button><div class="v-count"></div></dialog>';
   html += '<div class="quickfacts">' + p.facts.map(function(f){ return '<div class="qf"><div class="label">' + f[0] + '</div><div class="value">' + f[1] + '</div></div>'; }).join("") + '</div>';
@@ -195,12 +199,12 @@
   }
   html += '<div class="row"><div>' + peopleWord(p) + '<small id="unitPrice"></small></div><select id="adult">' + [1,2,3,4,5,6,7,8,9,10].map(function(n){ return '<option value="' + n + '"' + (p.tiers && n === 2 ? " selected" : "") + '>' + n + p.unit + '</option>'; }).join("") + '</select></div>';
   (p.fees || []).forEach(function(f){
-    html += '<div class="row"><div>' + f.name + '<small>別途必要・' + PER[f.per] + '</small></div><div>' + yen(f.price) + '</div></div>';
+    html += '<div class="row"><div>' + f.name + '<small>別途必要・' + per(f) + '</small></div><div>' + yen(f.price) + '</div></div>';
   });
   if (opts.length) {
     html += '<div class="opt-title">オプションを追加</div>';
     html += opts.map(function(o){
-      return '<label class="opt"><input type="checkbox" class="optchk" value="' + o.id + '"' + (o.checked ? " checked" : "") + '><span class="oname">' + o.name + '<small>' + PER[o.per] + (o.single ? "・1名でのお申し込みは+" + yen(o.single) : "") + '</small></span><span class="oprice">' + (o.price == null ? "要問合せ" : was(o) + "+" + yen(o.price)) + '</span></label>';
+      return '<label class="opt"><input type="checkbox" class="optchk" value="' + o.id + '"' + (o.checked ? " checked" : "") + '><span class="oname">' + o.name + '<small>' + per(o) + (o.single ? "・追加するのが1名だけの場合は+" + yen(o.single) : "") + '</small></span><span class="oprice">' + (o.price == null ? "要問合せ" : was(o) + "+" + yen(o.price)) + '</span></label><div class="optqty" hidden><span>人数</span><select class="optq" data-id="' + o.id + '" aria-label="' + o.name + 'の人数"></select></div>';
     }).join("");
   }
   html += '<div class="total"><div class="lines" id="lines"></div><div class="sum"><span>合計(税込・目安)</span><b id="sum"></b></div></div>';
@@ -227,11 +231,22 @@
     dlg.addEventListener("keydown", function(e){ if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
   }
 
+  // オプションごとの人数。お客様が選び直すまでは、申し込み人数に合わせて変わる
+  function syncOptQty(n){
+    opts.forEach(function(o){
+      var chk = app.querySelector('.optchk[value="' + o.id + '"]'), sel = app.querySelector('.optq[data-id="' + o.id + '"]');
+      var max = optMax(p, n), q = sel.getAttribute("data-set") ? Math.min(+sel.value, max) : optDefault(p, n), h = "";
+      for (var i = 1; i <= max; i++) h += '<option value="' + i + '"' + (i === q ? " selected" : "") + '>' + i + "名" + (p.unit === "名" && i === n ? "(全員)" : "") + '</option>';
+      sel.innerHTML = h;
+      sel.parentNode.hidden = !chk.checked || max < 2;
+    });
+  }
   function calc(){
     var n = parseInt(document.getElementById("adult").value, 10);
+    syncOptQty(n);
     var cEl = document.querySelector('input[name="course"]:checked');
     var c = planCourse(p, cEl ? cEl.value : "");
-    var chosen = opts.filter(function(o){ var el = document.querySelector('.optchk[value="' + o.id + '"]'); return el && el.checked; }).map(function(o){ return o.id; });
+    var chosen = opts.filter(function(o){ var el = document.querySelector('.optchk[value="' + o.id + '"]'); return el && el.checked; }).map(function(o){ return o.id + ":" + app.querySelector('.optq[data-id="' + o.id + '"]').value; });
     var q = planQuote(p, { count: n, course: c ? c.id : "", optIds: chosen });
     document.getElementById("unitPrice").innerHTML = was(c || p) + yen(planBase(p, c ? c.id : "", null, n)) + " / " + p.unit;
     if (p.tiers) {
@@ -242,11 +257,14 @@
     document.getElementById("sum").textContent = yen(q.total);
     document.getElementById("book").href = "apply.html?tour=" + encodeURIComponent(id) + "&adult=" + n + (c ? "&course=" + c.id : "") + "&opts=" + chosen.join(",");
   }
-  document.getElementById("app").addEventListener("change", calc);
+  app.addEventListener("change", function(e){
+    if (e.target.className === "optq") e.target.setAttribute("data-set", "1");
+    calc();
+  });
   calc();
 })();
 </script>
 
-<script src="jpwrap.js?v=1227a"></script>
+<script src="jpwrap.js?v=1228a"></script>
 </body>
 </html>
